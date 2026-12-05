@@ -1,0 +1,437 @@
+/* ---------- PANEL 1: judul section ---------- */
+#projects {
+  --heading-color: #ff6a13;
+  --heading-size: 5rem;
+  --heading-x: 0px;
+  --heading-y: 0px;
+
+  --lead-color: #ffffff;
+  --lead-size: 1.5rem;
+  --lead-x: 0px;
+  --lead-y: 0px;
+}
+
+.projects-title {
+  margin-bottom: 0.1rem;
+  text-align: left;
+  text-transform: uppercase; /* baris baru */
+  font-size: var(--heading-size);
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--heading-color);
+  transform: translate(var(--heading-x), var(--heading-y));
+}
+.projects-lead {
+  max-width: 60ch;
+  margin: 0 auto 3rem;
+  text-align: center;
+  font-size: var(--lead-size);
+  color: var(--lead-color);
+  transform: translate(var(--lead-x), var(--lead-y));
+}
+.project-list {
+  display: grid;
+  gap: 3.5rem;
+}
+
+/* ---------- PANEL 2: kartu proyek ---------- */
+.project {
+  /* Warna tulisan */
+  --status-color: var(--accent-warm);
+  --label-color: #ffffff;
+  --title-color: #ffffff;
+  --summary-color: #ffffff;
+  --button-color: #ffffff;
+  --button-line-color: var(--accent-warm);
+  --button-hover-bg: var(--accent-warm);
+  --button-hover-color: #12203a;
+
+  /* Ukuran tulisan */
+  --status-size: 1.5rem;
+  --label-size: 3.5rem;
+  --title-size: 2.5rem;
+  --summary-size: 1.3rem;
+  --button-size: 1rem;
+
+  /* Posisi tiap tulisan (kiri-kanan, atas-bawah) */
+  --status-x: 0px;
+  --status-y: 0px;
+  --label-x: 0px;
+  --label-y: -20px;
+  --title-x: 0px;
+  --title-y: -10px;
+  --summary-x: 0px;
+  --summary-y: -60px;
+  --button-x: 0px;
+  --button-y: -30px;
+
+  /* Posisi seluruh blok teks sekaligus */
+  --text-x: 0px;
+  --text-y: 0px;
+
+  /* Jarak di atas dan di bawah tiap tulisan (angka pertama = atas, kedua = bawah) */
+  --status-space: 1rem 1rem;
+  --label-space: 1rem 5rem;
+  --title-space: 1rem 1rem;
+  --summary-space: 1rem 1rem;
+
+  /* Foto bertumpuk di kanan */
+  --photo-back-top: 13%;
+  --photo-back-left: 0%;
+  --photo-back-width: 60%;
+  --photo-front-top: 40%;
+  --photo-front-left: 36%;
+  --photo-front-width: 60%;
+
+  /* Kartu dan lapisan gelap di atas foto latar */
+  --card-height: clamp(34rem, 90vh, 48rem);
+  --card-padding: 4rem;
+  --card-bg: #252525;
+  --overlay-rgb: 6, 16, 40;
+  --overlay-left: 0.8;
+  --overlay-mid: 0.45;
+  --overlay-right: 0.2;
+
+  /* ----- Aturan kartu (jangan diubah kalau tidak perlu) ----- */
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  min-height: var(--card-height);
+  padding: var(--card-padding);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+.project-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--overlay-rgb), var(--overlay-left)) 0%,
+    rgba(var(--overlay-rgb), var(--overlay-mid)) 55%,
+    rgba(var(--overlay-rgb), var(--overlay-right)) 100%
+  );
+}
+
+/* ---------- Kolom teks ---------- */
+.project-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transform: translate(var(--text-x), var(--text-y));
+}
+.project-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-block: var(--status-space);
+  font-family: var(--font-display);
+  font-size: var(--status-size);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--status-color);
+  transform: translate(var(--status-x), var(--status-y));
+  animation: status-blink var(--blink-duration) ease-in-out infinite;
+}
+.project-status::before {
+  content: "";
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.project-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.5rem;
+  padding-block: var(--label-space);
+  font-family: var(--font-display);
+  font-size: var(--label-size);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--label-color);
+  transform: translate(var(--label-x), var(--label-y));
+}
+.project-org::before {
+  content: "";
+  display: inline-block;
+  width: 0.1em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+  background: currentColor;
+}
+.project-title {
+  margin-bottom: 2rem;
+  padding-block: var(--title-space);
+  font-family: var(--font-display);
+  font-size: var(--title-size);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--title-color);
+  transform: translate(var(--title-x), var(--title-y));
+}
+.project-title span {
+  display: block;
+}
+.project-summary {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+  padding-block: var(--summary-space);
+  font-family: var(--font-body);
+  font-size: var(--summary-size);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--summary-color);
+  transform: translate(var(--summary-x), var(--summary-y));
+}
+.project-button {
+  padding: 1rem 1rem;
+  border: 4px solid var(--button-line-color);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--button-color);
+  font-family: var(--font-body);
+  font-size: var(--button-size);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: none;
+  cursor: pointer;
+  transform: translate(var(--button-x), var(--button-y));
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.project-button:hover,
+.project-button:focus-visible {
+  background: var(--button-hover-bg);
+  color: var(--button-hover-color);
+}
+.project-gallery {
+  position: relative;
+}
+.project-shot {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--photo-ratio, 9 / 10);
+  object-fit: cover;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  transition:
+    opacity var(--fade-duration, 0.8s) ease,
+    translate var(--fade-duration, 0.8s) ease;
+}
+.project-shot--back {
+  top: var(--photo-back-top, 8%);
+  left: var(--photo-back-left, 0%);
+  width: var(--photo-back-width, 56%);
+  object-position: var(--photo-back-focus, 50% 50%);
+}
+.project-shot--front {
+  top: var(--photo-front-top, 38%);
+  left: var(--photo-front-left, 36%);
+  z-index: 1;
+  width: var(--photo-front-width, 54%);
+  object-position: var(--photo-front-focus, 50% 50%);
+  transition-delay: var(--fade-delay, 0.25s);
+}
+.project-shot--single {
+  top: 50%;
+  left: 50%;
+  width: var(--photo-single-width, 70%);
+  transform: translate(-50%, -50%);
+}
+/* Efek fade: kelas .fade-ready dan .is-visible dipasang oleh hooks/useInView.ts */
+
+.project-gallery.fade-ready .project-shot {
+  opacity: 0;
+  translate: 0 var(--fade-distance, 40px);
+}
+.project-gallery.fade-ready.is-visible .project-shot {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ==========================================================
+    POP UP DETAIL PROYEK
+    ========================================================== */
+.project-modal {
+  /* Panel warna */
+  --modal-bg: #ffffff;
+  --modal-text: #12203a;
+  --modal-muted: #33425b;
+  --modal-heading: #12203a;
+  --modal-button-bg: #12203a;
+  --modal-button-text: #ffffff;
+  --modal-tag-bg: #e3ecf8;
+  --modal-width: 50rem;
+  --modal-anim-duration: 0.35s;
+  --modal-anim-distance: 24px;
+  --modal-anim-scale: 0.96;
+
+  /* ----- Aturan pop up ----- */
+  width: var(--modal-width);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: auto;
+  background: var(--modal-bg);
+  color: var(--modal-text);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+}
+.project-modal::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+/* Animasi buka dan tutup pop up */
+.project-modal[open] {
+  animation: modal-in var(--modal-anim-duration)
+    cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.project-modal[open].is-closing {
+  animation: modal-out var(--modal-anim-duration) ease-in both;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--modal-anim-distance))
+      scale(var(--modal-anim-scale));
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--modal-anim-distance))
+      scale(var(--modal-anim-scale));
+  }
+}
+html:has(.project-modal[open]) {
+  overflow: hidden;
+}
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(18, 32, 58, 0.75);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.modal-close:hover,
+.modal-close {
+  flex: none;
+}
+.modal-close .ico {
+  width: 18px;
+  height: 18px;
+}
+.modal-close:focus-visible {
+  background: rgba(18, 32, 58, 1);
+}
+.modal-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+}
+.modal-body {
+  padding: 1.5rem 2rem 2rem;
+}
+.modal-body h3,
+.modal-note-title {
+  margin-bottom: 1rem;
+  color: var(--modal-heading);
+  font-size: 1.6rem;
+}
+.modal-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 2rem;
+}
+.modal-facts dt {
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+.modal-facts dd {
+  margin: 0;
+  color: var(--modal-muted);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--modal-tag-bg);
+  color: var(--modal-text);
+  font-size: 0.875rem;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.modal-button {
+  display: inline-block;
+  padding: 0.6rem 1.6rem;
+  border: 2px solid var(--modal-button-bg);
+  border-radius: 8px;
+  background: var(--modal-button-bg);
+  color: var(--modal-button-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.modal-button:hover {
+  opacity: 0.85;
+}
+.modal-button--outline {
+  background: transparent;
+  color: var(--modal-button-bg);
+}
+.modal-button--outline:hover {
+  background: var(--modal-button-bg);
+  color: var(--modal-button-text);
+  opacity: 1;
+}
