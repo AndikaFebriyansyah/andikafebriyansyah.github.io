@@ -1,0 +1,69 @@
+export type ProjectStatus = "WORK" | "WORKSHOP" | "THESIS" | "COMPETITION";
+
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
+export interface Project {
+  id: string;
+  status: ProjectStatus;
+  statusColor: string;
+  year: string;
+  org: string;
+  /** Satu elemen = satu baris judul */
+  title: string[];
+  /** Opsional: ukuran judul khusus (mis. judul skripsi yang panjang) */
+  titleSize?: string;
+  labelY?: string;
+  summary: string;
+  banner: string;
+  gallery?: { back: ProjectImage; front: ProjectImage };
+  detail: {
+    title: string;
+    responsibilities: string;
+    techStack: string[];
+    githubUrl: string;
+  };
+}
+
+export type TimelineIcon = "team" | "work" | "education";
+
+export interface TimelineEntry {
+  id: string;
+  icon: TimelineIcon;
+  location: string;
+  role: string;
+  org: string;
+  badges: [type: string, status: string];
+  /** Format "YYYY-MM" */
+  start: string;
+  end: string;
+  description: string;
+  achievements: string[];
+  link?: { href: string; label: string };
+}
+
+export interface TimelineGroup {
+  title: string;
+  entries: TimelineEntry[];
+}
+
+export interface SkillCategory {
+  id: string;
+  label: string;
+  items: string[];
+}
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  year: string;
+  url: string;
+}/** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
+export type FocusKey = "embedded" | "iot" | "automation" | "control";
+
+export interface FocusWord {
+  key: FocusKey;
+  text: string;
+}

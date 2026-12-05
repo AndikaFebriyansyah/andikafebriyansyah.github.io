@@ -1,0 +1,258 @@
+/* ===== Profile (hero) ===== */
+.profile {
+  /* ===== PANEL: warna ===== */
+  --name-color: #ff6a13;
+  --degree-color: #ffffff;
+  --gpa-color: #ffffff;
+  --cv-color: #ffffff;
+  --cv-line-color: var(--accent-warm);
+  --cv-hover-bg: var(--accent-warm);
+  --cv-hover-color: #12203a;
+
+  /* Warna kata yang berganti. Hitam hampir tak terlihat di atas latar navy,
+     jadi diberi cahaya tipis. Ubah --word-automation-glow ke "0 0 0 transparent" untuk menghapusnya. */
+  --word-embedded-color: #e0283c;
+  --word-iot-color: #1f6fe0;
+  --word-automation-color: #000000;
+  --word-automation-glow: 0 0 0.12em rgba(112, 112, 112, 0.95);
+  --word-control-color: #22a652;
+
+  /* ===== PANEL: ukuran (cqw) ===== */
+  --name-size: 6cqw;
+  --degree-size: 4.2cqw;
+  --focus-size: 1.8cqw;
+  --gpa-size: 1.8cqw;
+  --cv-size: 1.5cqw;
+
+  /* ===== PANEL: posisi (persen panggung) ===== */
+  --name-x: 50%;
+  --name-y: 23%;
+  --degree-left-x: 5%;
+  --degree-left-y: 75%;
+  --degree-right-x: 72%;
+  --degree-right-y: 85%;
+  --focus-x: 13%;
+  --focus-y: 33%;
+  --gpa-x: 13%;
+  --gpa-y: 38%;
+  --cv-x: 76%;
+  --cv-y: 36%;
+
+  /* ===== PANEL: foto (1 = ukuran asli, x/y = geser dalam persen) ===== */
+  --photo-scale: 0.75;
+  --photo-x: 0%;
+  --photo-y: 0%;
+
+  /* ===== PANEL: animasi pembuka ===== */
+  --intro-duration: 0.9s;
+  --intro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --slide-distance: 18cqw;
+  --delay-degree: 0s; /* 1. S1-Teknik dari kiri, Elektro dari kanan */
+  --delay-name-photo: 0.9s; /* 2. nama dan foto fade in */
+  --delay-meta: 1.8s; /* 3. kata fokus dan GPA menyapu kiri ke kanan */
+  --delay-cv: 2.7s; /* 4. View CV fade in */
+
+  /* ----- Aturan section ----- */
+  position: sticky; /* tetap di layar, section lain naik menimpanya */
+  top: 0;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0b1230 url("/images/hero/hero-bg.webp") center / cover no-repeat;
+  text-shadow: 0 2px 6px rgba(6, 24, 56, 0.55);
+
+  /* Diatur oleh hooks/useProfileBlur.ts saat digulir */
+  filter: blur(var(--blur, 0px)) brightness(var(--dim, 1));
+  transform: scale(var(--zoom, 1));
+}
+
+/* Panggung 16:9 yang muat penuh di tinggi layar */
+.profile-stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+}
+
+.profile-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--photo-scale));
+  transform-origin: 50% 100%;
+  translate: var(--photo-x) var(--photo-y);
+  animation: intro-fade var(--intro-duration) ease var(--delay-name-photo) both;
+}
+
+/* Semua tulisan: posisi absolut di dalam panggung */
+.profile-name,
+.profile-degree-left,
+.profile-degree-right,
+.profile-focus,
+.profile-gpa,
+.profile-cv-link {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  white-space: nowrap;
+}
+.profile-degree {
+  margin: 0;
+}
+
+/* ---------- Nama ---------- */
+.profile-name {
+  left: var(--name-x);
+  top: var(--name-y);
+  translate: -50% -50%;
+  font-size: var(--name-size);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--name-color);
+  text-shadow: 0.05em 0.06em 0 rgba(6, 24, 56, 0.85);
+  animation: intro-fade var(--intro-duration) ease var(--delay-name-photo) both;
+}
+
+/* ---------- S1-Teknik dan Elektro ---------- */
+.profile-degree-left,
+.profile-degree-right {
+  font-size: var(--degree-size);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--degree-color);
+  translate: 0 -50%;
+}
+.profile-degree-left {
+  left: var(--degree-left-x);
+  top: var(--degree-left-y);
+  animation: intro-from-left var(--intro-duration) var(--intro-ease)
+    var(--delay-degree) both;
+}
+.profile-degree-right {
+  left: var(--degree-right-x);
+  top: var(--degree-right-y);
+  animation: intro-from-right var(--intro-duration) var(--intro-ease)
+    var(--delay-degree) both;
+}
+
+/* ---------- Kata fokus yang berganti ---------- */
+.profile-focus {
+  left: var(--focus-x);
+  top: var(--focus-y);
+  translate: 0 -50%;
+  font-size: var(--focus-size);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--word-embedded-color);
+  animation: intro-wipe var(--intro-duration) ease var(--delay-meta) both;
+}
+.profile-focus[data-word="embedded"] {
+  color: var(--word-embedded-color);
+}
+.profile-focus[data-word="iot"] {
+  color: var(--word-iot-color);
+}
+.profile-focus[data-word="automation"] {
+  color: var(--word-automation-color);
+  filter: drop-shadow(var(--word-automation-glow));
+}
+.profile-focus[data-word="control"] {
+  color: var(--word-control-color);
+}
+/* Dipasang oleh hooks/useWordLoop.ts setelah sapuan selesai */
+.profile-focus.is-intro-done {
+  animation: none;
+  clip-path: none;
+}
+.profile-caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 0.95em;
+  margin-left: 0.18em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: profile-caret-blink 1s steps(1) infinite;
+}
+@keyframes profile-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- GPA ---------- */
+.profile-gpa {
+  left: var(--gpa-x);
+  top: var(--gpa-y);
+  translate: 0 -50%;
+  font-size: var(--gpa-size);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gpa-color);
+  animation: intro-wipe var(--intro-duration) ease var(--delay-meta) both;
+}
+
+/* ---------- Tombol View CV ---------- */
+.profile-cv-link {
+  left: var(--cv-x);
+  top: var(--cv-y);
+  translate: 0 -50%;
+  padding: 0.9em 1.3em;
+  border: 3px solid var(--cv-line-color);
+  border-radius: 0.55em;
+  background: transparent;
+  font-size: var(--cv-size);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: var(--cv-color);
+  animation: intro-fade var(--intro-duration) ease var(--delay-cv) both;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    translate 0.2s;
+}
+.profile-cv-link:hover,
+.profile-cv-link:focus-visible {
+  background: var(--cv-hover-bg);
+  color: var(--cv-hover-color);
+  translate: 0 calc(-50% - 2px);
+}
+
+/* ---------- Animasi pembuka ---------- */
+@keyframes intro-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--slide-distance)));
+  }
+}
+@keyframes intro-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-distance));
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-wipe {
+  from {
+    clip-path: inset(-0.4em 100% -0.4em 0);
+  }
+  to {
+    clip-path: inset(-0.4em -0.6em -0.4em -0.2em);
+  }
+}
