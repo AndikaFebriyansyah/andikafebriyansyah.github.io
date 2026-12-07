@@ -92,6 +92,32 @@
   }
 }
 
+/* Garis progres gulir di tepi atas navbar.
+   Cadangan: --progress diisi hooks/useScrollProgress.ts bila browser belum mendukung. */
+@utility nav-progress {
+  @supports (animation-timeline: scroll()) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: nav-progress-grow 1ms linear both; /* 1ms: syarat Firefox */
+      animation-timeline: scroll(root); /* harus setelah shorthand animation */
+    }
+  }
+}
+
+@keyframes nav-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Aturan dasar untuk elemen global. Wajar ada di proyek Tailwind mana pun. */
 @layer base {
   :root {
