@@ -106,11 +106,11 @@ export const projects: Project[] = [
     gallery: {
       back: {
         src: asset("images/projects/prsi/prsi-design.webp"),
-        alt: "Robot design for the tournament",
+        alt: "3D CAD model of the sumo robot chassis with large wheels on both sides, a front blade, and a flat top deck",
       },
       front: {
         src: asset("images/projects/prsi/prsi-team.webp"),
-        alt: "Team at the robotics tournament",
+        alt: "Five team members standing together in front of the Indonesian Robotics Tournament backdrop, holding their sumo robot",
       },
     },
     detail: {
