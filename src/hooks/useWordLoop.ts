@@ -66,7 +66,7 @@ export function useWordLoop(
     }
 
     const start = () => {
-      focusEl.classList.add("is-intro-done");
+      focusEl.setAttribute("data-intro-done", "");
       void loop();
     };
 
@@ -74,7 +74,7 @@ export function useWordLoop(
       if (e.target === focusEl) start();
     };
 
-    if (focusEl.classList.contains("is-intro-done")) {
+    if (focusEl.hasAttribute("data-intro-done")) {
       start(); // mis. setelah hot reload, sapuan sudah selesai
     } else {
       focusEl.addEventListener("animationend", onAnimationEnd, { once: true });

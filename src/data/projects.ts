@@ -20,7 +20,11 @@ export const projects: Project[] = [
     title: ["Pick and Place Robot"],
     summary: "Programmed ESP32 firmware to control an automated item picking robot.",
     banner: asset("images/projects/automation/automation-bg.webp"),
-    detail: { title: "Pick and Place Robot", githubUrl: site.github, ...placeholder },
+    detail: {
+      title: "Pick and Place Robot",
+      githubUrl: site.github,
+      ...placeholder,
+    },
   },
   {
     id: "plts-bbpvp-bekasi",
@@ -77,7 +81,7 @@ export const projects: Project[] = [
   {
     id: "sumo-unisma",
     status: "COMPETITION",
-    statusColor: "#ffffff",
+    statusColor: "#ff0b0b",
     year: "2024",
     org: "UNISMA",
     title: ["Sumo Robot", "Robotics Competition"],
@@ -97,12 +101,17 @@ export const projects: Project[] = [
     year: "2024",
     org: "PRSI",
     title: ["Sumo Robot Indonesian", "Robotics Tournament"],
-    summary:
-      "Programmed ESP32 firmware to control a robot via Android App using MIT App Inventor.",
+    summary: "Programmed ESP32 firmware to control a robot via Android App using MIT App Inventor.",
     banner: asset("images/projects/prsi/prsi-bg.webp"),
     gallery: {
-      back: { src: asset("images/projects/prsi/prsi-design.webp"), alt: "Robot design for the tournament" },
-      front: { src: asset("images/projects/prsi/prsi-team.webp"), alt: "Team at the robotics tournament" },
+      back: {
+        src: asset("images/projects/prsi/prsi-design.webp"),
+        alt: "Robot design for the tournament",
+      },
+      front: {
+        src: asset("images/projects/prsi/prsi-team.webp"),
+        alt: "Team at the robotics tournament",
+      },
     },
     detail: {
       title: "Sumo Robot Indonesian Robotics Tournament",

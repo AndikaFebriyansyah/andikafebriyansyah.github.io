@@ -1,28 +1,19 @@
 import { useTypewriter } from "../hooks/useTypewriter";
-import Reveal from "./Reveal";
 
-interface Props {
-  text: string;
-  className?: string;
-  typewriter?: boolean;
-}
-
-function TypewriterHeading({ text, className }: Omit<Props, "typewriter">) {
+export default function SectionHeading({ text }: { text: string }) {
   const { ref, shown } = useTypewriter<HTMLHeadingElement>(text);
-  return (
-    <h2 className={className} ref={ref}>
-      <span className="visually-hidden">{text}</span>
-      <span aria-hidden="true">{shown}</span>
-      <span className="typewriter-caret" aria-hidden="true" />
-    </h2>
-  );
-}
 
-export default function SectionHeading({ text, className, typewriter }: Props) {
-  if (typewriter) return <TypewriterHeading text={text} className={className} />;
   return (
-    <Reveal as="h2" className={className}>
-      {text}
-    </Reveal>
+    <h2
+      ref={ref}
+      className="mb-4 text-[5rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-accent uppercase"
+    >
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true">{shown}</span>
+      <span
+        aria-hidden="true"
+        className="ml-[0.08em] inline-block h-[0.85em] w-[0.06em] animate-typewriter-blink bg-current align-[-0.05em]"
+      />
+    </h2>
   );
 }

@@ -12,21 +12,20 @@ interface RevealProps {
 
 export default function Reveal({
   as: Tag = "div",
-  className,
+  className = "",
   style,
   delay,
   children,
 }: RevealProps) {
-  const { ref, fadeClass } = useInView<HTMLElement>();
-  const mergedStyle = delay
-    ? ({ ...style, "--reveal-delay": delay } as CSSProperties)
-    : style;
+  const { ref, state } = useInView<HTMLElement>();
+  const mergedStyle = delay ? ({ ...style, "--reveal-delay": delay } as CSSProperties) : style;
 
   return (
     <Tag
       ref={ref}
-      className={["reveal", fadeClass, className].filter(Boolean).join(" ")}
+      data-reveal={state}
       style={mergedStyle}
+      className={`transition-opacity delay-(--reveal-delay,0s) duration-600 ease-in-out data-[reveal=hidden]:opacity-0 ${className}`}
     >
       {children}
     </Tag>

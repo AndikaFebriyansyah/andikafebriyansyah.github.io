@@ -5,11 +5,7 @@ import { prefersReducedMotion } from "../animations/motion";
 // terlihat sebelum judul benar-benar hilang dari layar.
 const VIEW_AREA = "-20% 0px -20% 0px";
 
-export function useTypewriter<T extends HTMLElement>(
-  text: string,
-  typeMs = 90,
-  deleteMs = 45,
-) {
+export function useTypewriter<T extends HTMLElement>(text: string, typeMs = 90, deleteMs = 45) {
   const ref = useRef<T>(null);
   const [count, setCount] = useState(() => (prefersReducedMotion() ? text.length : 0));
 
