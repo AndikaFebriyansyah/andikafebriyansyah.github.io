@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { site } from "../data/links";
 import { focusWords, profile } from "../data/profile";
-import { useProfileBlur } from "../hooks/useProfileBlur";
 import { useWordLoop } from "../hooks/useWordLoop";
 import { asset } from "../lib/asset";
 
@@ -30,18 +29,15 @@ const panel = {
 };
 
 export default function Profile() {
-  const sectionRef = useRef<HTMLElement>(null);
   const focusRef = useRef<HTMLParagraphElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
 
-  useProfileBlur(sectionRef);
   useWordLoop(focusRef, wordRef, focusWords);
 
   return (
     <section
       id="profile"
-      ref={sectionRef}
-      className="sticky top-0 z-0 flex min-h-screen [transform:scale(var(--zoom,1))] items-end justify-center overflow-hidden bg-[#0b1230] bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat [filter:blur(var(--blur,0px))_brightness(var(--dim,1))] [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
+      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
     >
       {/* Panggung 16:9 yang muat penuh di tinggi layar */}
       <div className="@container relative aspect-video w-[min(100%,calc(100vh*16/9))]">
