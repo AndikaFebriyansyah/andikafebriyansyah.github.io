@@ -3,21 +3,25 @@ import { prefersReducedMotion } from "../animations/motion";
 
 const MARKER = 0.5; // posisi penanda: 0 = atas layar, 0.5 = tengah, 1 = bawah
 
+/**
+ * Mengisi --timeline-progress (tinggi garis oranye), memasang data-ready pada
+ * timeline, dan data-passed pada item yang ikonnya sudah dilewati penanda.
+ */
 export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const timeline = ref.current;
     if (!timeline) return;
 
-    const items = [...timeline.querySelectorAll<HTMLElement>(".timeline-item")];
+    const items = [...timeline.querySelectorAll<HTMLElement>("[data-item]")];
 
     // Tanpa animasi: semua kartu tampil dan garis terisi penuh.
     if (prefersReducedMotion()) {
       timeline.style.setProperty("--timeline-progress", "100%");
-      items.forEach((item) => item.classList.add("is-passed"));
+      items.forEach((item) => item.setAttribute("data-passed", ""));
       return;
     }
 
-    timeline.classList.add("timeline-ready");
+    timeline.setAttribute("data-ready", "");
     let ticking = false;
 
     const update = () => {
@@ -27,8 +31,8 @@ export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
       timeline.style.setProperty("--timeline-progress", `${progress}px`);
 
       items.forEach((item) => {
-        const node = item.querySelector(".timeline-node")!.getBoundingClientRect();
-        item.classList.toggle("is-passed", node.top + node.height / 2 <= markerY);
+        const node = item.querySelector("[data-node]")!.getBoundingClientRect();
+        item.toggleAttribute("data-passed", node.top + node.height / 2 <= markerY);
       });
       ticking = false;
     };
@@ -45,7 +49,7 @@ export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
     return () => {
       removeEventListener("scroll", onScroll);
       removeEventListener("resize", onScroll);
-      timeline.classList.remove("timeline-ready");
+      timeline.removeAttribute("data-ready");
     };
   }, [ref]);
 }

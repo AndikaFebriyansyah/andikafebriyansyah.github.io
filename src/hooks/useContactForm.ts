@@ -10,11 +10,9 @@ export function useContactForm(notify: (message: string) => void) {
     const form = e.currentTarget; // simpan sebelum await, nilainya hilang setelahnya
 
     const bad = new Set<string>();
-    form
-      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]")
-      .forEach((field) => {
-        if (!field.checkValidity()) bad.add(field.name);
-      });
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[required]").forEach((field) => {
+      if (!field.checkValidity()) bad.add(field.name);
+    });
     setInvalid(bad);
     if (bad.size > 0) return notify("Lengkapi semua kolom dengan benar.");
 

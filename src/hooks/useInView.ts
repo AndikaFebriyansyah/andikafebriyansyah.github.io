@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../animations/motion";
 
+/** "off" = tanpa animasi (konten langsung tampil), "hidden" = belum terlihat, "shown" = sudah terlihat */
+export type RevealState = "off" | "hidden" | "shown";
+
 /**
- * Mengembalikan ref dan `fadeClass` ("fade-ready" / "fade-ready is-visible").
- * Pasang `fadeClass` di className elemen yang ingin memudar masuk.
+ * Mengembalikan ref dan `state`. Pasang `data-reveal={state}` pada elemen,
+ * lalu atur tampilannya dengan varian Tailwind data-[reveal=hidden]:.
+ * Efeknya berulang: muncul saat masuk layar, memudar saat keluar.
  */
 export function useInView<T extends HTMLElement>(threshold = 0.2) {
   const ref = useRef<T>(null);
@@ -24,6 +28,6 @@ export function useInView<T extends HTMLElement>(threshold = 0.2) {
     return () => observer.disconnect();
   }, [animate, threshold]);
 
-  const fadeClass = animate ? (visible ? "fade-ready is-visible" : "fade-ready") : "";
-  return { ref, fadeClass };
+  const state: RevealState = !animate ? "off" : visible ? "shown" : "hidden";
+  return { ref, state };
 }

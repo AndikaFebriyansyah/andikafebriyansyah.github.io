@@ -1,7 +1,138 @@
-@import "./styles/base.css";
-@import "./styles/navbar.css";
-@import "./styles/profile.css";
-@import "./styles/projects.css";
-@import "./styles/experience.css";
-@import "./styles/skills.css";
-@import "./styles/contact.css";
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Norwester";
+  src: url("/fonts/norwester.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Token desain. Setiap baris otomatis menjadi class: bg-accent, font-display, animate-status-blink, dst. */
+@theme {
+  --color-accent: #ff6a13;
+  --color-bg: #0b1230;
+  --color-bg2: #0f4c75;
+  --color-nav: rgba(15, 76, 117, 0.5);
+  --color-surface: rgba(15, 76, 117, 0.15);
+  --color-line: rgba(187, 225, 250, 0.2);
+  --color-card: rgba(10, 26, 58, 0.78);
+  --color-muted: #0b75ff;
+
+  --font-display: "Norwester", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Bricolage Grotesque", Inter, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --animate-status-blink: status-blink var(--blink-duration) ease-in-out infinite;
+  --animate-typewriter-blink: typewriter-blink 1s steps(1) infinite;
+  --animate-modal-in: modal-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  --animate-modal-out: modal-out 0.35s ease-in both;
+
+  /* Animasi pembuka Profile (durasi dan delay ada di :root di bawah) */
+  --animate-intro-fade: intro-fade var(--intro-duration) ease var(--delay-name-photo) both;
+  --animate-intro-cv: intro-fade var(--intro-duration) ease var(--delay-cv) both;
+  --animate-intro-left: intro-from-left var(--intro-duration) var(--intro-ease) var(--delay-degree)
+    both;
+  --animate-intro-right: intro-from-right var(--intro-duration) var(--intro-ease)
+    var(--delay-degree) both;
+  --animate-intro-wipe: intro-wipe var(--intro-duration) ease var(--delay-meta) both;
+
+  @keyframes status-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: var(--blink-min, 0.3);
+    }
+  }
+  @keyframes typewriter-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+  }
+  @keyframes modal-out {
+    to {
+      opacity: 0;
+      transform: translateY(24px) scale(0.96);
+    }
+  }
+  @keyframes intro-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes intro-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-18cqw);
+    }
+  }
+  @keyframes intro-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(18cqw);
+    }
+  }
+  @keyframes intro-wipe {
+    from {
+      clip-path: inset(-0.4em 100% -0.4em 0);
+    }
+    to {
+      clip-path: inset(-0.4em -0.6em -0.4em -0.2em);
+    }
+  }
+}
+
+/* Aturan dasar untuk elemen global. Wajar ada di proyek Tailwind mana pun. */
+@layer base {
+  :root {
+    --h: 84px; /* tinggi navbar */
+    --blink-duration: 3s;
+    --blink-min: 0.5;
+
+    /* Jadwal animasi pembuka Profile */
+    --intro-duration: 0.9s;
+    --intro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --delay-degree: 0s; /* 1. S1-Teknik dari kiri, Elektro dari kanan */
+    --delay-name-photo: 0.9s; /* 2. nama dan foto fade in */
+    --delay-meta: 1.8s; /* 3. kata fokus dan GPA menyapu */
+    --delay-cv: 2.7s; /* 4. View CV fade in */
+  }
+  html {
+    background: var(--color-bg);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--h);
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+  }
+  body {
+    min-width: 1024px; /* fokus desktop */
+    font:
+      400 17px/1.6 Inter,
+      sans-serif;
+    background: var(--color-bg);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  /* Hormati pengaturan "kurangi gerakan" */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

@@ -1,9 +1,8 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
-// "/" untuk repo bernama USERNAME.github.io.
-// Untuk repo biasa (mis. "portfolio") ganti jadi "/portfolio/".
 export default defineConfig({
   base: "/",
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
 });

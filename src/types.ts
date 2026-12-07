@@ -60,7 +60,7 @@ export interface Certification {
   issuer: string;
   year: string;
   url: string;
-}/** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
+} /** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
 export type FocusKey = "embedded" | "iot" | "automation" | "control";
 
 export interface FocusWord {

@@ -5,7 +5,7 @@ type IconProps = SVGProps<SVGSVGElement>;
 function Icon({ children, ...props }: IconProps) {
   return (
     <svg
-      className="ico"
+      className="block size-7"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -49,11 +49,13 @@ export const PinIcon = (props: IconProps) => (
   </Icon>
 );
 
+// CloseIcon: ukuran 18px lewat class
 export const CloseIcon = (props: IconProps) => (
-  <Icon strokeWidth={2.5} width={18} height={18} {...props}>
+  <Icon strokeWidth={2.5} className="block size-4.5" {...props}>
     <path d="M6 6l12 12M18 6 6 18" />
   </Icon>
 );
+
 export const TeamIcon = (props: IconProps) => (
   <Icon {...props}>
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
