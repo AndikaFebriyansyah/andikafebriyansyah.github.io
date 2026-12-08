@@ -1,5 +1,4 @@
 import { useEffect, type RefObject } from "react";
-import { prefersReducedMotion } from "../animations/motion";
 
 const MARKER = 0.5; // posisi penanda: 0 = atas layar, 0.5 = tengah, 1 = bawah
 
@@ -13,13 +12,6 @@ export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
     if (!timeline) return;
 
     const items = [...timeline.querySelectorAll<HTMLElement>("[data-item]")];
-
-    // Tanpa animasi: semua kartu tampil dan garis terisi penuh.
-    if (prefersReducedMotion()) {
-      timeline.style.setProperty("--timeline-progress", "100%");
-      items.forEach((item) => item.setAttribute("data-passed", ""));
-      return;
-    }
 
     timeline.setAttribute("data-ready", "");
     let ticking = false;

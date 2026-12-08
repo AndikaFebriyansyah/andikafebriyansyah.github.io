@@ -92,6 +92,46 @@
   }
 }
 
+/* Cadangan: --progress diisi hooks/useScrollProgress.ts bila browser belum mendukung. */
+@utility nav-progress {
+  @supports (animation-timeline: scroll()) {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--color-accent);
+      transform-origin: left;
+      animation: nav-progress-grow 1ms linear both; /* 1ms: syarat Firefox */
+      animation-timeline: scroll(root); /* harus setelah shorthand animation */
+    }
+  }
+}
+
+@utility hero-blur {
+  @supports (animation-timeline: scroll()) {
+    animation: hero-blur 1ms linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 50vh;
+  }
+}
+
+@keyframes hero-blur {
+  to {
+    filter: blur(17px) brightness(0.2);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes nav-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Aturan dasar untuk elemen global. Wajar ada di proyek Tailwind mana pun. */
 @layer base {
   :root {
@@ -125,16 +165,5 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-  }
-
-  /* Hormati pengaturan "kurangi gerakan" */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation: none !important;
-      transition: none !important;
-    }
-    html {
-      scroll-behavior: auto;
-    }
   }
 }

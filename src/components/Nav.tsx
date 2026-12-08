@@ -1,7 +1,5 @@
-import { useRef } from "react";
 import { navLinks, site } from "../data/links";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { useScrollProgress } from "../hooks/useScrollProgress";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
@@ -9,8 +7,6 @@ const sectionIds = navLinks.map((link) => link.href.slice(1));
 const social = "text-white transition duration-200 hover:-translate-y-0.5 hover:text-accent";
 
 export default function Nav() {
-  const navRef = useRef<HTMLElement>(null);
-  useScrollProgress(navRef);
   const active = useActiveSection(sectionIds);
 
   const scrollToTop = (e: React.MouseEvent) => {
@@ -21,8 +17,7 @@ export default function Nav() {
   return (
     <header
       id="nav"
-      ref={navRef}
-      className="fixed inset-x-0 top-0 z-10 grid h-(--h) grid-cols-[1fr_auto_1fr] items-center px-8 after:absolute after:inset-x-0 after:top-0 after:h-0.75 after:origin-left after:transform-[scaleX(var(--progress,0))] after:bg-accent"
+      className="nav-progress fixed inset-x-0 top-0 z-10 grid h-(--h) grid-cols-[1fr_auto_1fr] items-center px-8"
     >
       <a
         href="#profile"

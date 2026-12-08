@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "../animations/motion";
 
 /** "off" = tanpa animasi (konten langsung tampil), "hidden" = belum terlihat, "shown" = sudah terlihat */
 export type RevealState = "off" | "hidden" | "shown";
 
 /**
- * Mengembalikan ref dan `state`. Pasang `data-reveal={state}` pada elemen,
+ * Mengembalikan ref dan `state`. Pasang data-reveal={state} pada elemen,
  * lalu atur tampilannya dengan varian Tailwind data-[reveal=hidden]:.
  * Efeknya berulang: muncul saat masuk layar, memudar saat keluar.
  */
 export function useInView<T extends HTMLElement>(threshold = 0.2) {
   const ref = useRef<T>(null);
-  const [animate] = useState(
-    () => typeof IntersectionObserver !== "undefined" && !prefersReducedMotion(),
-  );
+  const [animate] = useState(() => typeof IntersectionObserver !== "undefined");
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
