@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { skillCategories } from "../data/skills";
 import Certifications from "./Certifications";
-import GroupHeading from "./GroupHeading";
-import Reveal from "./Reveal";
-import Section from "./Section";
+import { GroupHeading, Reveal, Section } from "./ui";
 
 export default function Skills() {
   const [activeId, setActiveId] = useState(skillCategories[0].id);

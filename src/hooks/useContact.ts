@@ -1,5 +1,32 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { site } from "../data/links";
+
+/* ==========================================================
+   Hook untuk section Contact: pesan toast dan pengiriman form
+   ========================================================== */
+
+/* ----- useToast: pesan kecil di pojok layar ----- */
+
+const DURATION_MS = 3500;
+
+export function useToast() {
+  const [message, setMessage] = useState("");
+  const [visible, setVisible] = useState(false);
+  const timer = useRef<number>(0);
+
+  const say = useCallback((text: string) => {
+    clearTimeout(timer.current);
+    setMessage(text);
+    setVisible(true);
+    timer.current = window.setTimeout(() => setVisible(false), DURATION_MS);
+  }, []);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  return { message, visible, say };
+}
+
+/* ----- useContactForm: validasi dan pengiriman form ----- */
 
 export function useContactForm(notify: (message: string) => void) {
   const [invalid, setInvalid] = useState<ReadonlySet<string>>(new Set());

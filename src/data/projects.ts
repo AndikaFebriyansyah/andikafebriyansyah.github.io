@@ -1,4 +1,4 @@
-import { asset } from "../lib/asset";
+import { asset } from "../lib/utils";
 import { site } from "./links";
 import type { Project } from "../types";
 

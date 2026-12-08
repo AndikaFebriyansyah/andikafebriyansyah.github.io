@@ -1,32 +1,73 @@
-# React + TypeScript + Vite
+# Andika Febriyansyah — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio of an Electrical Engineer (embedded systems, IoT, automation, control systems).
 
-Currently, two official plugins are available:
+**Live:** https://andikafebriyansyah.github.io/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Hero with intro animation, rotating focus words, and a blur-on-scroll effect (CSS scroll-driven animation)
+- Projects with detail dialogs, Experience timeline, Skills with category tabs, Contact form
+- Scroll progress bar in the navbar (CSS scroll-driven animation, no JavaScript)
+- Content-driven: all text lives in `src/data/`, so updating the portfolio never touches the components
+- Desktop-first layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev) + TypeScript
+- [Vite](https://vite.dev)
+- [Tailwind CSS](https://tailwindcss.com) v4 (the only stylesheet is `src/index.css`)
+- Prettier (with the Tailwind plugin) and Oxlint
+- GitHub Actions for deployment to GitHub Pages
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+No animation library: effects use CSS, `IntersectionObserver`, and native browser features.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Project structure
+
+```
+src/
+├── components/   Nav, Profile, Projects, Experience, Skills, Certifications, Contact
+│                 ui.tsx (shared: Reveal, Section, GroupHeading, Toast, Footer), icons.tsx
+├── hooks/        useScroll, useAnimation, useContact
+├── data/         links, profile, projects, experience, skills  <- edit content here
+├── lib/          utils.ts (asset paths, date formatting)
+├── types.ts
+└── index.css     Tailwind import, design tokens, animations
+public/           images, fonts, CV
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Getting started
+
+Requires Node.js (LTS).
+
+```bash
+npm install
+npm run dev       # development server
+npm run build     # type-check and production build into dist/
+npm run preview   # preview the production build
+npm run lint      # Oxlint
+npm run format    # Prettier
+```
+
+## Updating content
+
+| What                                               | File                     |
+| -------------------------------------------------- | ------------------------ |
+| Name, links, email, CV path, contact form endpoint | `src/data/links.ts`      |
+| Hero text and rotating focus words                 | `src/data/profile.ts`    |
+| Projects (cards and detail dialogs)                | `src/data/projects.ts`   |
+| Work experience and education                      | `src/data/experience.ts` |
+| Skills and certifications                          | `src/data/skills.ts`     |
+
+Images go in `public/images/` (WebP). Reference them with `asset("images/...")`.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to GitHub Pages
+(Settings → Pages → Source: GitHub Actions).
+
+## Browser support
+
+The scroll-driven effects (navbar progress bar and hero blur) use `animation-timeline`, which is supported in
+current Chrome, Edge, Safari 26+, and Firefox 159+. Older browsers simply do not show those two effects; all
+content remains visible.

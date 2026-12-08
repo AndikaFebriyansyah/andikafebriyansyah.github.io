@@ -1,5 +1,5 @@
 import { navLinks, site } from "../data/links";
-import { useActiveSection } from "../hooks/useActiveSection";
+import { useActiveSection } from "../hooks/useScroll";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
