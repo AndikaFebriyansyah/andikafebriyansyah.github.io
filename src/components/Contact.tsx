@@ -1,11 +1,8 @@
 import type { ReactNode } from "react";
 import { site } from "../data/links";
-import { useContactForm } from "../hooks/useContactForm";
-import { useToast } from "../hooks/useToast";
+import { useContactForm, useToast } from "../hooks/useContact";
 import { GithubIcon, LinkedinIcon, MailIcon, PinIcon } from "./icons";
-import Reveal from "./Reveal";
-import Section from "./Section";
-import Toast from "./Toast";
+import { Reveal, Section, Toast } from "./ui";
 
 interface ContactRow {
   label: string;

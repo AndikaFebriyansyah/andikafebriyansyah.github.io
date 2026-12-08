@@ -1,6 +1,5 @@
 import { certifications } from "../data/skills";
-import GroupHeading from "./GroupHeading";
-import Reveal from "./Reveal";
+import { GroupHeading, Reveal } from "./ui";
 
 export default function Certifications() {
   if (certifications.length === 0) return null;

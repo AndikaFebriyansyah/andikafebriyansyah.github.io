@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { site } from "../data/links";
 import { focusWords, profile } from "../data/profile";
-import { useWordLoop } from "../hooks/useWordLoop";
-import { asset } from "../lib/asset";
+import { useWordLoop } from "../hooks/useAnimation";
+import { asset } from "../lib/utils";
 
 /* ===== PANEL: ukuran (cqw = persen lebar panggung), posisi (persen panggung), dan warna =====
    Ubah angka di sini. Setiap class harus tetap tertulis utuh. */

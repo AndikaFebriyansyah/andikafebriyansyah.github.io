@@ -1,10 +1,10 @@
 import Contact from "./components/Contact";
 import Experience from "./components/Experience";
-import Footer from "./components/Footer";
 import Nav from "./components/Nav";
 import Profile from "./components/Profile";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
+import { Footer } from "./components/ui";
 
 export default function App() {
   return (
