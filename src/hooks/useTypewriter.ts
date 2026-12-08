@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "../animations/motion";
 
 // Area "dalam layar" disempitkan 20% atas dan bawah, supaya proses menghapus
 // terlihat sebelum judul benar-benar hilang dari layar.
@@ -7,11 +6,10 @@ const VIEW_AREA = "-20% 0px -20% 0px";
 
 export function useTypewriter<T extends HTMLElement>(text: string, typeMs = 90, deleteMs = 45) {
   const ref = useRef<T>(null);
-  const [count, setCount] = useState(() => (prefersReducedMotion() ? text.length : 0));
-
+  const [count, setCount] = useState(0);
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
 
     let shown = 0;
     let timer = 0;

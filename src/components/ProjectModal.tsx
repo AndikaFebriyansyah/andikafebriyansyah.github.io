@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { prefersReducedMotion } from "../animations/motion";
 import { useScrollLock } from "../hooks/useScrollLock";
 import type { Project } from "../types";
 import { CloseIcon } from "./icons";
@@ -33,10 +32,6 @@ export default function ProjectModal({ project, open, onClose }: Props) {
   const requestClose = () => {
     const dialog = ref.current;
     if (!dialog || !dialog.open || dialog.hasAttribute("data-closing")) return;
-    if (prefersReducedMotion()) {
-      dialog.close();
-      return;
-    }
     dialog.setAttribute("data-closing", "");
     const finish = (e: AnimationEvent) => {
       if (e.target !== dialog || e.animationName !== "modal-out") return;

@@ -1,5 +1,4 @@
 import { useEffect, type RefObject } from "react";
-import { prefersReducedMotion } from "../animations/motion";
 import type { FocusWord } from "../types";
 
 const TYPE_MS = 90; // kecepatan mengetik per huruf
@@ -38,7 +37,6 @@ export function useWordLoop(
     // Tampilkan kata pertama
     wordEl.textContent = words[0].text;
     focusEl.dataset.word = words[0].key;
-    if (prefersReducedMotion()) return;
 
     const controller = new AbortController();
     const { signal } = controller;

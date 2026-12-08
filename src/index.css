@@ -92,8 +92,7 @@
   }
 }
 
-/* Garis progres gulir di tepi atas navbar.
-   Cadangan: --progress diisi hooks/useScrollProgress.ts bila browser belum mendukung. */
+/* Cadangan: --progress diisi hooks/useScrollProgress.ts bila browser belum mendukung. */
 @utility nav-progress {
   @supports (animation-timeline: scroll()) {
     &::after {
@@ -109,11 +108,10 @@
   }
 }
 
-/* Hero makin buram, gelap, dan membesar saat digulir sampai setengah tinggi layar */
 @utility hero-blur {
   @supports (animation-timeline: scroll()) {
-    animation: hero-blur 1ms linear both; /* 1ms: syarat Firefox */
-    animation-timeline: scroll(root); /* harus setelah shorthand animation */
+    animation: hero-blur 1ms linear both;
+    animation-timeline: scroll(root);
     animation-range: 0 50vh;
   }
 }
@@ -167,16 +165,5 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-  }
-
-  /* Hormati pengaturan "kurangi gerakan" */
-  @media (prefers-reduced-motion: reduce) {
-    * {
-      animation: none !important;
-      transition: none !important;
-    }
-    html {
-      scroll-behavior: auto;
-    }
   }
 }
