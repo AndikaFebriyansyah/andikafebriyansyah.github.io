@@ -5,7 +5,7 @@ type IconProps = SVGProps<SVGSVGElement>;
 function Icon({ children, ...props }: IconProps) {
   return (
     <svg
-      className="block size-7"
+      className="block size-6"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
