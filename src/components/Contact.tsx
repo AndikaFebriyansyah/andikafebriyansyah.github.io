@@ -22,11 +22,11 @@ const icons: Record<ContactId, ReactNode> = {
 /** Tiga titik biru yang naik turun bergantian di bawah judul */
 function BouncingDots() {
   return (
-    <div className="mb-10 flex justify-center gap-3 md:mb-14" aria-hidden="true">
+    <div className="mt-10 mb-10 flex justify-center gap-4 md:mb-10" aria-hidden="true">
       {[0, 0.15, 0.3].map((delay) => (
         <span
           key={delay}
-          className="bg-link size-2.5 animate-float rounded-full"
+          className="size-2.5 animate-float rounded-full bg-link"
           style={{ animationDelay: `${delay}s` }}
         />
       ))}
@@ -48,12 +48,14 @@ function ContactCard({ item }: { item: ContactItem }) {
         {icons[item.id]}
       </span>
       <span className="min-w-0">
-        <span className="text-link flex items-center gap-1.5 text-lg font-semibold">
+        <span className="flex items-center gap-1.5 text-lg font-semibold text-link">
           {item.label}
           {/* Panah ↗ berputar menjadi → saat kartu disorot */}
           <ArrowUpRightIcon className="block size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45 group-focus-visible:translate-x-0.5 group-focus-visible:rotate-45" />
         </span>
-        <span className="mt-1 block text-sm font-medium break-words text-white">{item.handle}</span>
+        <span className="mt-1 block text-sm font-medium wrap-break-word text-white">
+          {item.handle}
+        </span>
         <span className="mt-1 block text-sm leading-snug text-white/70">{item.description}</span>
       </span>
     </a>

@@ -23,18 +23,18 @@ export default function Nav() {
         href="#profile"
         aria-label="Kembali ke atas"
         onClick={scrollToTop}
-        className="flex items-center gap-3 text-lg leading-none font-semibold text-white"
+        className="flex items-center gap-5 text-sm leading-none font-semibold text-white"
       >
         <span
           aria-hidden="true"
-          className="size-4.5 flex-none animate-status-blink rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]"
+          className="size-4 flex-none animate-status-blink rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]"
         />
         <span>Open To Work</span>
       </a>
 
       <nav
         aria-label="Navigasi utama"
-        className="flex items-center gap-10 rounded-[20px] border border-[rgba(83,83,83,0.72)] bg-nav px-9 py-4 backdrop-blur-md"
+        className="flex items-center gap-8 rounded-[15px] border border-[rgba(83,83,83,0.72)] bg-nav px-9 py-4 backdrop-blur-md"
       >
         {navLinks.map(({ href, label }) => {
           const isActive = active === href.slice(1);
@@ -42,7 +42,7 @@ export default function Nav() {
             <a
               key={href}
               href={href}
-              className={`relative text-[17px] leading-none font-semibold after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-accent after:transition-[width] after:duration-300 hover:after:w-full ${isActive ? "after:w-full" : "after:w-0"}`}
+              className={`relative text-[13px] leading-none font-semibold after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-accent after:transition-[width] after:duration-300 hover:after:w-full ${isActive ? "after:w-full" : "after:w-0"}`}
             >
               {label}
             </a>
@@ -50,7 +50,7 @@ export default function Nav() {
         })}
       </nav>
 
-      <div className="flex items-center gap-5.5 justify-self-end">
+      <div className="flex items-center gap-4.5 justify-self-end">
         <a
           className={social}
           href={site.github}
