@@ -60,10 +60,23 @@ export interface Certification {
   issuer: string;
   year: string;
   url: string;
-} /** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
+}
+
+/** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
 export type FocusKey = "embedded" | "iot" | "automation" | "control";
 
 export interface FocusWord {
   key: FocusKey;
   text: string;
+}
+
+export type ContactId = "email" | "linkedin" | "github" | "instagram" | "whatsapp";
+
+export interface ContactItem {
+  id: ContactId;
+  label: string;
+  /** Teks pendek yang tampil di bawah judul (alamat email, username, nomor) */
+  handle: string;
+  description: string;
+  href: string;
 }

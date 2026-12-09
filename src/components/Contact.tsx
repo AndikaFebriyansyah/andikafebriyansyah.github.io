@@ -1,116 +1,82 @@
 import type { ReactNode } from "react";
-import { site } from "../data/links";
-import { useContactForm, useToast } from "../hooks/useContact";
-import { GithubIcon, LinkedinIcon, MailIcon, PinIcon } from "./icons";
-import { Reveal, Section, Toast } from "./ui";
+import { contactItems } from "../data/contact";
+import type { ContactId, ContactItem } from "../types";
+import {
+  ArrowUpRightIcon,
+  GithubIcon,
+  InstagramIcon,
+  LinkedinIcon,
+  MailIcon,
+  WhatsappIcon,
+} from "./icons";
+import { GroupHeading, Reveal, Section } from "./ui";
 
-interface ContactRow {
-  label: string;
-  value: string;
-  icon: ReactNode;
-  href?: string; // tanpa href = bukan link (Lokasi)
-}
+const icons: Record<ContactId, ReactNode> = {
+  email: <MailIcon />,
+  linkedin: <LinkedinIcon />,
+  github: <GithubIcon />,
+  instagram: <InstagramIcon />,
+  whatsapp: <WhatsappIcon />,
+};
 
-const rows: ContactRow[] = [
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: <MailIcon /> },
-  { label: "LinkedIn", value: site.linkedinHandle, href: site.linkedin, icon: <LinkedinIcon /> },
-  { label: "GitHub", value: site.githubHandle, href: site.github, icon: <GithubIcon /> },
-  { label: "Lokasi", value: site.location, icon: <PinIcon /> },
-];
-
-interface FormField {
-  name: string;
-  label: string;
-  type?: string;
-  multiline?: boolean;
-}
-
-const fields: FormField[] = [
-  { name: "name", label: "Nama" },
-  { name: "email", label: "Email", type: "email" },
-  { name: "message", label: "Pesan", multiline: true },
-];
-
-const rowStyle =
-  "flex items-center gap-4 rounded-xl border border-[rgba(28,245,21,0.3)] bg-surface p-4 transition-colors duration-200";
-const iconBox =
-  "grid size-11 flex-none place-items-center rounded-[10px] border border-[rgba(50,130,184,0.3)] text-accent";
-const inputStyle = (bad: boolean) =>
-  `mt-1 block w-full rounded-[10px] border bg-bg p-3 text-white ${bad ? "border-[#e5484d]" : "border-accent"}`;
-
-function InfoRow({ label, value, icon, href }: ContactRow) {
-  const content = (
-    <>
-      <span className={iconBox}>{icon}</span>
-      <span>
-        <small className="block text-[13px] text-muted">{label}</small>
-        {value}
-      </span>
-    </>
+/** Tiga titik biru yang naik turun bergantian di bawah judul */
+function BouncingDots() {
+  return (
+    <div className="mb-10 flex justify-center gap-3 md:mb-14" aria-hidden="true">
+      {[0, 0.15, 0.3].map((delay) => (
+        <span
+          key={delay}
+          className="bg-link size-2.5 animate-float rounded-full"
+          style={{ animationDelay: `${delay}s` }}
+        />
+      ))}
+    </div>
   );
-  if (!href) return <div className={rowStyle}>{content}</div>;
+}
 
-  const external = !href.startsWith("mailto:");
+function ContactCard({ item }: { item: ContactItem }) {
+  // mailto: dibuka di aplikasi email, sisanya di tab baru
+  const external = !item.href.startsWith("mailto:");
+
   return (
     <a
-      href={href}
-      className={`${rowStyle} hover:border-accent`}
+      href={item.href}
+      className="group flex items-start gap-4"
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
-      {content}
+      <span className="grid size-14 flex-none place-items-center rounded-xl border border-line bg-surface text-white transition-colors duration-200 group-hover:border-accent group-hover:text-accent group-focus-visible:border-accent group-focus-visible:text-accent">
+        {icons[item.id]}
+      </span>
+      <span className="min-w-0">
+        <span className="text-link flex items-center gap-1.5 text-lg font-semibold">
+          {item.label}
+          {/* Panah ↗ berputar menjadi → saat kartu disorot */}
+          <ArrowUpRightIcon className="block size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:rotate-45 group-focus-visible:translate-x-0.5 group-focus-visible:rotate-45" />
+        </span>
+        <span className="mt-1 block text-sm font-medium break-words text-white">{item.handle}</span>
+        <span className="mt-1 block text-sm leading-snug text-white/70">{item.description}</span>
+      </span>
     </a>
   );
 }
 
 export default function Contact() {
-  const { message, visible, say } = useToast();
-  const { invalid, sending, onSubmit } = useContactForm(say);
-
   return (
     <Section id="contact" title="Contact">
-      <div className="grid grid-cols-2 gap-6">
-        <Reveal className="grid content-start gap-4">
-          {rows.map((row) => (
-            <InfoRow key={row.label} {...row} />
-          ))}
-        </Reveal>
+      <GroupHeading variant="callout">Stay In Touch</GroupHeading>
+      <BouncingDots />
 
-        <Reveal>
-          <div className="rounded-2xl border border-[rgba(0,153,255,0.3)] bg-surface p-8 backdrop-blur-[10px] transition duration-200 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(50,130,184,0.35)]">
-            <form onSubmit={onSubmit} noValidate>
-              {fields.map(({ name, label, type, multiline }) => (
-                <label key={name} className="mb-4 block text-sm text-muted">
-                  {label}
-                  {multiline ? (
-                    <textarea
-                      name={name}
-                      rows={4}
-                      required
-                      className={inputStyle(invalid.has(name))}
-                    />
-                  ) : (
-                    <input
-                      name={name}
-                      type={type}
-                      required
-                      className={inputStyle(invalid.has(name))}
-                    />
-                  )}
-                </label>
-              ))}
-              <button
-                type="submit"
-                disabled={sending}
-                className="inline-block cursor-pointer rounded-xl border-2 border-accent bg-linear-to-r from-bg2 to-accent px-7 py-3 text-base font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(50,130,184,0.6)] disabled:cursor-progress disabled:opacity-60"
-              >
-                {sending ? "Mengirim..." : "Kirim pesan"}
-              </button>
-            </form>
-          </div>
-        </Reveal>
+      {/* Tiga kartu per baris di layar lebar, dua di layar sedang, satu di HP. Baris yang tidak penuh di tengah. */}
+      <div className="flex flex-wrap justify-center gap-x-8 gap-y-8 md:gap-y-10">
+        {contactItems.map((item) => (
+          <Reveal
+            key={item.id}
+            className="w-full sm:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
+          >
+            <ContactCard item={item} />
+          </Reveal>
+        ))}
       </div>
-
-      <Toast message={message} visible={visible} />
     </Section>
   );
 }
