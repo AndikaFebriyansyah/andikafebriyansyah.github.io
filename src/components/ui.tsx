@@ -4,7 +4,7 @@ import { useInView, useTypewriter } from "../hooks/useAnimation";
 
 /* ==========================================================
    Komponen bersama (di luar section utama):
-   Reveal, Section, GroupHeading, Toast, Footer
+   Reveal, Section, GroupHeading, Footer
    ========================================================== */
 
 /* ----- Reveal: pembungkus fade masuk ----- */
@@ -39,7 +39,7 @@ function SectionHeading({ text }: { text: string }) {
   return (
     <h2
       ref={ref}
-      className="mb-4 text-[5rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-accent uppercase"
+      className="mb-4 text-[length:clamp(2.5rem,8vw,5rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-accent uppercase"
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
@@ -59,7 +59,7 @@ interface SectionProps {
 
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} className="relative z-1 py-25">
+    <section id={id} className="relative z-1 py-16 md:py-25">
       <div className="mx-auto max-w-300 px-6">
         <SectionHeading text={title} />
         {children}
@@ -70,26 +70,24 @@ export function Section({ id, title, children }: SectionProps) {
 
 /* ----- GroupHeading: judul grup (Technical Skills, Work Experience, dst.) ----- */
 
-export function GroupHeading({ children }: { children: ReactNode }) {
+const groupBase = "mt-16 text-3xl font-bold first-of-type:mt-8 md:text-4xl";
+const groupVariants = {
+  default: "mb-8 text-white",
+  // Judul tengah berwarna biru (dipakai "Stay In Touch" di Contact)
+  callout: "mb-4 text-center text-link",
+};
+
+export function GroupHeading({
+  children,
+  variant = "default",
+}: {
+  children: ReactNode;
+  variant?: keyof typeof groupVariants;
+}) {
   return (
-    <Reveal as="h3" className="mt-16 mb-8 text-4xl font-bold text-white first-of-type:mt-8">
+    <Reveal as="h3" className={`${groupBase} ${groupVariants[variant]}`}>
       {children}
     </Reveal>
-  );
-}
-
-/* ----- Toast: pesan kecil di pojok layar ----- */
-
-export function Toast({ message, visible }: { message: string; visible: boolean }) {
-  return (
-    <div
-      role="status"
-      className={`fixed right-6 bottom-6 z-20 rounded-xl bg-bg2 px-5 py-3.5 text-white transition-transform duration-300 ${
-        visible ? "translate-y-0" : "translate-y-30"
-      }`}
-    >
-      {message}
-    </div>
   );
 }
 
@@ -97,9 +95,9 @@ export function Toast({ message, visible }: { message: string; visible: boolean 
 
 export function Footer() {
   return (
-    <Reveal as="footer" className="relative z-1 px-6 py-15 text-center">
-      <p className="font-display text-3xl tracking-wide text-white">{site.title}</p>
-      <p className="mt-2 text-sm text-white">
+    <Reveal as="footer" className="relative z-1 px-6 py-10 text-center md:py-15">
+      <p className="font-display text-2xl tracking-wide text-white md:text-3xl">{site.title}</p>
+      <p className="mt-2 text-xs text-white md:text-sm">
         © {new Date().getFullYear()} {site.name}. All rights reserved.
       </p>
     </Reveal>

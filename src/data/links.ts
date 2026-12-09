@@ -9,10 +9,12 @@ export const site = {
   githubHandle: "AndikaFebriyansyah",
   linkedin: "https://www.linkedin.com/in/andika-febriyansyah-083828307/",
   linkedinHandle: "andika-febriyansyah",
-  location: "Indonesia",
   cv: `${BASE}CV-Andika-Febriyansyah.pdf`,
-  // TODO: ganti dengan ID form Formspree asli
-  formEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
+  // TODO: ganti dengan username Instagram dan nomor WhatsApp asli (format 62..., tanpa + atau spasi)
+  instagram: "https://instagram.com/andikka_f",
+  instagramHandle: "@andikka_f",
+  whatsapp: "https://wa.me/62881024481170",
+  whatsappNumber: "+62 881024481170",
 } as const;
 
 export const navLinks = [

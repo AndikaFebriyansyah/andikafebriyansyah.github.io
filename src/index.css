@@ -27,6 +27,7 @@
 
   --animate-status-blink: status-blink var(--blink-duration) ease-in-out infinite;
   --animate-typewriter-blink: typewriter-blink 1s steps(1) infinite;
+  --animate-float: float 1.2s ease-in-out infinite;
   --animate-modal-in: modal-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   --animate-modal-out: modal-out 0.35s ease-in both;
 
@@ -51,6 +52,15 @@
   @keyframes typewriter-blink {
     50% {
       opacity: 0;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
     }
   }
   @keyframes modal-in {
