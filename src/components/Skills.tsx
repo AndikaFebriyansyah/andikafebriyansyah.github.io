@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { skillCategories } from "../data/skills";
-import Certifications from "./Certifications";
 import { GroupHeading, Reveal, Section } from "./ui";
 
 export default function Skills() {
@@ -9,7 +8,7 @@ export default function Skills() {
 
   return (
     <Section id="skills" title="Skills">
-      <GroupHeading>Technical Skills</GroupHeading>
+      <GroupHeading variant="callout">Technical Skills</GroupHeading>
 
       <Reveal className="mb-7 flex flex-wrap gap-3">
         {skillCategories.map((category) => {
@@ -42,8 +41,6 @@ export default function Skills() {
           </span>
         ))}
       </Reveal>
-
-      <Certifications />
     </Section>
   );
 }
