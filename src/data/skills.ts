@@ -1,4 +1,4 @@
-import type { Certification, SkillCategory } from "../types";
+import type { SkillCategory } from "../types";
 
 export const skillCategories: SkillCategory[] = [
   { id: "hardware", label: "Hardware", items: ["ESP32", "Arduino", "PLC"] },
@@ -22,9 +22,4 @@ export const skillCategories: SkillCategory[] = [
     label: "Tools",
     items: ["Arduino IDE", "VS Code", "Microsoft Office", "Google Workspace"],
   },
-];
-
-// Kosongkan jika belum ada: bagian Certifications otomatis disembunyikan.
-export const certifications: Certification[] = [
-  // { title: "Nama sertifikat", issuer: "Penerbit", year: "2025", url: "https://..." },
 ];

@@ -56,10 +56,21 @@ export interface SkillCategory {
 }
 
 export interface Certification {
+  /** Dipakai sebagai teks alternatif gambar */
   title: string;
-  issuer: string;
-  year: string;
-  url: string;
+  /** Teks pendek saat gambar disorot (opsional, default: title) */
+  label?: string;
+  /** Path di folder public/, mis. "images/certifications/aws.webp" */
+  image: string;
+  /** Ukuran asli gambar dalam piksel (mencegah halaman bergeser saat gambar dimuat) */
+  width: number;
+  height: number;
+  /** "certificate" = dokumen sertifikat, "badge" = lencana kecil (mis. Credly). Gambar tegak otomatis masuk kolom tinggi di kanan. */
+  kind: "badge" | "certificate";
+  /** Opsional: tautan saat gambar diklik, mis. halaman verifikasi */
+  url?: string;
+  /** Penghargaan/kejuaraan (bukan sertifikat pelatihan): garis sorot berwarna emas */
+  award?: boolean;
 }
 
 /** Kunci dipakai CSS untuk warna: .profile-focus[data-word="..."] */
