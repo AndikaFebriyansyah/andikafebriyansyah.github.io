@@ -49,10 +49,22 @@ export interface TimelineGroup {
   entries: TimelineEntry[];
 }
 
+export interface Skill {
+  name: string;
+  /** Bentuk ikon: atribut "d" dari SVG 24x24 */
+  icon: string;
+  /** "brand" = logo merek (terisi, default), "line" = ikon garis sederhana */
+  style?: "brand" | "line";
+  /** Warna saat disorot (hex) */
+  color: string;
+}
+
 export interface SkillCategory {
   id: string;
   label: string;
-  items: string[];
+  /** Kalimat singkat di bawah daftar skill */
+  description: string;
+  items: Skill[];
 }
 
 export interface Certification {
