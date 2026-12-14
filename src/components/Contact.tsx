@@ -65,7 +65,7 @@ function ContactCard({ item }: { item: ContactItem }) {
 export default function Contact() {
   return (
     <Section id="contact" title="Contact">
-      <GroupHeading variant="callout">Stay In Touch</GroupHeading>
+      <GroupHeading>Stay In Touch</GroupHeading>
       <BouncingDots />
 
       {/* Tiga kartu per baris di layar lebar, dua di layar sedang, satu di HP. Baris yang tidak penuh di tengah. */}

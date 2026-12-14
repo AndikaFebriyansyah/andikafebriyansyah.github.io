@@ -1,78 +1,89 @@
-import type { TimelineGroup } from "../types";
+import type { TimelineEntry } from "../types";
+import { asset } from "../lib/utils";
 
-export const experienceGroups: TimelineGroup[] = [
+export const experience: TimelineEntry[] = [
   {
-    title: "Work Experience",
-    entries: [
-      {
-        id: "ksm-mekatronik",
-        icon: "team",
-        location: "Jakarta, Indonesia",
-        role: "R&D and Informatics Staff",
-        org: "KSM Mekatronik UPN Veteran Jakarta",
-        badges: ["Organization", "Completed"],
-        start: "2023-10",
-        end: "2026-01",
-        description:
-          "Staff in the Research and Development and Informatics divisions, working on hardware testing, control systems, and IoT infrastructure.",
-        achievements: [
-          "Designed technical testing protocols for hardware reliability, sensor accuracy, and power efficiency.",
-          "Wrote modules and documentation on control systems and electronic circuit design.",
-          "Developed firmware logic and control algorithms for robotics systems.",
-          "Built IoT backends for real-time monitoring and remote device control via cloud platforms.",
-        ],
-      },
-      {
-        id: "pushansiber-internship",
-        icon: "work",
-        location: "Jakarta, Indonesia",
-        role: "Cyber Security Engineer",
-        org: "Ministry of Defense of the Republic of Indonesia",
-        badges: ["Internship", "Completed"],
-        start: "2025-07",
-        end: "2025-09",
-        description:
-          "Internship at the Cyber Defense Center (Pushansiber), replacing manual visitor registration with an IoT-based system.",
-        achievements: [
-          "Designed an IoT-based biometric attendance system to close security gaps in manual registration.",
-          "Implemented it with an ESP32 and AS608 fingerprint sensor, integrated with Google Workspace for real-time logging.",
-        ],
-      },
-      {
-        id: "lab-assistant",
-        icon: "work",
-        location: "Jakarta, Indonesia",
-        role: "Microcontroller Laboratory Assistant",
-        org: "UPN Veteran Jakarta", // TODO: samakan dengan CV
-        badges: ["Assistant", "Completed"],
-        start: "2025-04",
-        end: "2025-07",
-        description:
-          "Laboratory assistant for microcontroller courses, covering module development and student mentoring.",
-        achievements: [
-          "Developed learning modules for microcontroller-based temperature control systems.",
-          "Mentored students on hardware integration and firmware programming.",
-        ],
-      },
+    id: "ksm-informatics",
+    icon: "team",
+    role: "Informatics Staff",
+    org: "KSM Mekatronik UPN Veteran Jakarta",
+    image: {
+      src: asset("images/experience/ksm-mekatronik.webp"),
+      alt: "Logo KSM Mekatronik UPN Veteran Jakarta",
+    },
+    badges: ["Organization", "Completed"],
+    start: "2025-01", // TODO: cek tanggal
+    end: "2026-01", // TODO: cek tanggal
+    description:
+      "Staff in the Informatics division, working on firmware, control algorithms, and IoT infrastructure.",
+    achievements: [
+      "Developed firmware logic and control algorithms for robotics systems.",
+      "Built IoT backends for real-time monitoring and remote device control via cloud platforms.",
+    ],
+    link: {
+      href: "https://www.mekatronika-upnvj.my.id/",
+      label: "Visit Website",
+    },
+  },
+  {
+    id: "lab-assistant",
+    icon: "work",
+    role: "Microcontroller Laboratory Assistant",
+    org: "UPN Veteran Jakarta", // TODO: samakan dengan CV
+    badges: ["Assistant", "Completed"],
+    start: "2025-04",
+    end: "2025-07",
+    description:
+      "Laboratory assistant for microcontroller courses, covering module development and student mentoring.",
+    achievements: [
+      "Developed learning modules for microcontroller-based temperature control systems.",
+      "Mentored students on hardware integration and firmware programming.",
     ],
   },
   {
-    title: "Education",
-    entries: [
-      {
-        id: "upnvj-bachelor",
-        icon: "education",
-        location: "Jakarta, Indonesia",
-        role: "Bachelor of Engineering, Electrical Engineering",
-        org: "UPN Veteran Jakarta",
-        badges: ["Education", "Graduated"],
-        start: "2022-08",
-        end: "2026-08",
-        description:
-          "Electrical Engineering graduate specializing in Electronics and Control Systems.",
-        achievements: ["GPA 3.76 / 4.00 (Cum Laude)"],
-        link: { href: "https://www.upnvj.ac.id", label: "Visit website" },
-      },
+    id: "pushansiber-internship",
+    icon: "work",
+    role: "Electrical Engineer",
+    org: "Ministry of Defense of the Republic of Indonesia",
+    badges: ["Internship", "Completed"],
+    start: "2025-07",
+    end: "2025-09",
+    description:
+      "Internship at the Cyber Defense Center (Pushansiber), replacing manual visitor registration with an IoT-based system.",
+    achievements: [
+      "Designed an IoT-based biometric attendance system to close security gaps in manual registration.",
+      "Implemented it with an ESP32 and AS608 fingerprint sensor, integrated with Google Workspace for real-time logging.",
     ],
+  },
+  {
+    id: "ksm-rnd",
+    icon: "team",
+    role: "R&D Staff",
+    org: "KSM Mekatronik UPN Veteran Jakarta",
+    badges: ["Organization", "Completed"],
+    start: "2023-10",
+    end: "2024-12", // TODO: cek tanggal
+    description:
+      "Staff in the Research and Development division, working on hardware testing and control system design.",
+    achievements: [
+      "Designed technical testing protocols for hardware reliability, sensor accuracy, and power efficiency.",
+      "Wrote modules and documentation on control systems and electronic circuit design.",
+    ],
+    link: {
+      href: "https://www.mekatronika-upnvj.my.id/",
+      label: "Visit Website",
+    },
+  },
+  {
+    id: "upnvj-bachelor",
+    icon: "education",
+    role: "Bachelor of Engineering, Electrical Engineering",
+    org: "UPN Veteran Jakarta",
+    badges: ["Education", "Graduated"],
+    start: "2022-08",
+    end: "2026-08",
+    description: "Electrical Engineering graduate specializing in Electronics and Control Systems.",
+    achievements: ["GPA 3.76 / 4.00 (Cum Laude)"],
+    link: { href: "https://www.upnvj.ac.id", label: "Visit Website" },
   },
 ];

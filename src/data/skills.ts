@@ -35,11 +35,29 @@ import {
 } from "simple-icons";
 import type { Skill, SkillCategory } from "../types";
 
+// Warna merek yang terlalu gelap (mis. hitam) hampir tak terlihat di latar gelap, jadi diterangkan
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const lighten = (hex: string, amount: number) =>
+  "#" +
+  [1, 3, 5]
+    .map((i) =>
+      Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - amount) + 255 * amount)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
+const readable = (hex: string) => (luminance(hex) < 0.14 ? lighten(hex, 0.55) : hex);
+
 // Logo merek dari paket simple-icons (icon.path = bentuk, icon.hex = warna resmi)
 const brand = (icon: SimpleIcon, name = icon.title): Skill => ({
   name,
   icon: icon.path,
-  color: `#${icon.hex}`,
+  color: readable(`#${icon.hex}`),
 });
 
 // Ikon garis sederhana untuk skill yang tidak punya logo merek

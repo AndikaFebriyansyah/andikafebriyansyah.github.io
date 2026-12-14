@@ -1,6 +1,7 @@
 import { navLinks, site } from "../data/links";
 import { useActiveSection } from "../hooks/useScroll";
 import { GithubIcon, LinkedinIcon, MailIcon } from "./icons";
+import { lenis } from "../lib/lenis";
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
 
@@ -11,7 +12,7 @@ export default function Nav() {
 
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
-    scrollTo({ top: 0, behavior: "smooth" });
+    lenis.scrollTo(0);
   };
 
   return (
