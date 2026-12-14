@@ -124,7 +124,7 @@ export default function Certifications() {
 
   return (
     <Section id="certifications" title="Certifications">
-      <GroupHeading variant="callout">List My Awards And Certifications</GroupHeading>
+      <GroupHeading>List my Awards and Certifications</GroupHeading>
 
       <div className="mt-10 grid grid-cols-4 items-stretch gap-6">
         {/* Kolom 1-3: baris 1 = tiga sertifikat landscape, baris 2 = tiga lencana tepat di bawahnya

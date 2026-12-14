@@ -3,10 +3,13 @@ import { languages, skillCategories } from "../data/skills";
 import { asset } from "../lib/utils";
 import type { Skill } from "../types";
 import { GroupHeading, Reveal, Section } from "./ui";
+import { lenis } from "../lib/lenis";
 
 // Kategori tanpa skill disembunyikan (tombol filter dan kartunya)
 const categories = skillCategories.filter((category) => category.items.length > 0);
 const filters = [{ id: "all", label: "All" }, ...categories];
+const slide_smooth = 0.11; // kehalusan geser slider: makin kecil makin meluncur (0 sampai 1)
+const pin_zone = 0.48; // slider menahan halaman saat pusatnya dalam jarak ini dari tengah layar (pecahan tinggi layar)
 
 /** Satu skill: logo kecil + nama. Zoom dan border oranye saat disorot. */
 function SkillChip({ skill }: { skill: Skill }) {
@@ -14,13 +17,13 @@ function SkillChip({ skill }: { skill: Skill }) {
 
   return (
     <li
-      className="relative flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-white transition duration-200 hover:z-10 hover:scale-110 hover:border-accent motion-reduce:transition-colors motion-reduce:hover:scale-100"
+      className="group relative flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-semibold text-white transition duration-200 hover:z-10 hover:scale-110 hover:border-accent"
       style={{ "--skill-color": skill.color } as CSSProperties}
     >
       <svg
         viewBox="0 0 24 24"
         aria-hidden="true"
-        className="size-4 flex-none text-[color-mix(in_srgb,var(--skill-color)_70%,white)]"
+        className="size-4 flex-none text-[#9fb3c8] transition-colors duration-200 group-hover:text-(--skill-color)"
         fill={isLine ? "none" : "currentColor"}
         stroke={isLine ? "currentColor" : undefined}
         strokeWidth={isLine ? 2 : undefined}
@@ -56,19 +59,60 @@ function LanguageSlider() {
     if (!el) return;
     updateEdge();
 
-    // Roda mouse (gulir vertikal) menggeser slider ke samping.
-    // Di ujung slider, gulir dilepas supaya halaman melanjutkan menggulir.
+    let target = el.scrollLeft; // posisi tujuan slider (px)
+    let frame = 0;
+
+    // Meluncur menuju target
+    const tick = () => {
+      const diff = target - el.scrollLeft;
+      if (Math.abs(diff) < 1) {
+        el.scrollLeft = target;
+        frame = 0;
+        return;
+      }
+      const step = diff * slide_smooth;
+      el.scrollLeft += Math.abs(step) < 1 ? Math.sign(diff) : step; // minimal 1px supaya tidak macet
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Dipasang di window (fase capture) supaya jalan sebelum Lenis.
+    // Slider menahan halaman selama masih bisa bergeser ke arah putaran roda,
+    // di mana pun kursor berada, asal slider sedang di sekitar tengah layar.
     const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; // geser horizontal: biarkan bawaan browser
+      if (e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      if (document.documentElement.style.overflow === "hidden") return; // pop up terbuka
+
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+
       const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY; // mode 1 = satuan baris (Firefox)
       const atStart = delta < 0 && el.scrollLeft <= 0;
-      const atEnd = delta > 0 && el.scrollLeft >= el.scrollWidth - el.clientWidth - 1;
-      if (atStart || atEnd) return;
+      const atEnd = delta > 0 && el.scrollLeft >= max - 1;
+      if (atStart || atEnd) return; // sudah di ujung: lepas ke halaman
+
+      const rect = el.getBoundingClientRect();
+      const offset = rect.top + rect.height / 2 - innerHeight / 2; // jarak pusat slider ke tengah layar
+      if (Math.abs(offset) > innerHeight * pin_zone) return; // slider belum di zona tahan
+
       e.preventDefault();
-      el.scrollLeft += delta;
+      e.stopPropagation(); // jangan diteruskan ke Lenis, supaya halaman tidak ikut bergulir
+      if (Math.abs(offset) > 2) lenis.scrollTo(scrollY + offset, { duration: 0.5 }); // ratakan slider ke tengah layar
+      target = Math.min(Math.max(target + delta, 0), max);
+      if (!frame) frame = requestAnimationFrame(tick);
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+
+    // Geser dari sumber lain (tombol panah, sentuh): ikuti posisi barunya
+    const onScroll = () => {
+      if (!frame) target = el.scrollLeft;
+    };
+
+    addEventListener("wheel", onWheel, { passive: false, capture: true });
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("wheel", onWheel, { capture: true });
+      el.removeEventListener("scroll", onScroll);
+    };
   }, [updateEdge]);
 
   // Geser satu logo (sepertiga lebar slider)
@@ -89,7 +133,7 @@ function LanguageSlider() {
         className="flex scrollbar-none overflow-x-auto py-8 [&::-webkit-scrollbar]:hidden"
       >
         {languages.map((language, index) => {
-          const floatClass = "animate-sticker-float motion-reduce:animate-none";
+          const floatClass = "animate-sticker-float";
           const floatStyle = { animationDelay: `${-index * 0.9}s` };
 
           return (
@@ -177,7 +221,7 @@ export default function Skills() {
 
   return (
     <Section id="skills" title="Skills">
-      <GroupHeading variant="callout">Toolkit</GroupHeading>
+      <GroupHeading>Toolkit</GroupHeading>
 
       <Reveal className="mt-8 mb-10 flex justify-center">
         <div
@@ -227,7 +271,7 @@ export default function Skills() {
           </Reveal>
         ))}
       </div>
-      <GroupHeading variant="callout">Programming Languages</GroupHeading>
+      <GroupHeading>Programming Languages</GroupHeading>
       <LanguageSlider />
     </Section>
   );

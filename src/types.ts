@@ -32,7 +32,6 @@ export type TimelineIcon = "team" | "work" | "education";
 export interface TimelineEntry {
   id: string;
   icon: TimelineIcon;
-  location: string;
   role: string;
   org: string;
   badges: [type: string, status: string];
@@ -41,12 +40,8 @@ export interface TimelineEntry {
   end: string;
   description: string;
   achievements: string[];
+  image?: { src: string; alt: string };
   link?: { href: string; label: string };
-}
-
-export interface TimelineGroup {
-  title: string;
-  entries: TimelineEntry[];
 }
 
 export interface Skill {

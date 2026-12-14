@@ -64,22 +64,12 @@ export function Section({ id, title, children }: SectionProps) {
 
 /* ----- GroupHeading: judul grup (Technical Skills, Work Experience, dst.) ----- */
 
-const groupBase = "mt-16 text-3xl font-bold first-of-type:mt-8 md:text-4xl";
-const groupVariants = {
-  default: "mb-8 text-white",
-  // Judul tengah berwarna biru (dipakai "Stay In Touch" di Contact)
-  callout: "mb-4 text-center text-link",
-};
-
-export function GroupHeading({
-  children,
-  variant = "default",
-}: {
-  children: ReactNode;
-  variant?: keyof typeof groupVariants;
-}) {
+export function GroupHeading({ children }: { children: ReactNode }) {
   return (
-    <Reveal as="h3" className={`${groupBase} ${groupVariants[variant]}`}>
+    <Reveal
+      as="h3"
+      className="mt-16 mb-4 text-center text-3xl font-bold text-link first-of-type:mt-8 md:text-4xl"
+    >
       {children}
     </Reveal>
   );
@@ -133,6 +123,7 @@ export function Modal({ open, onClose, label, labelledBy, className = "", childr
   return (
     <dialog
       ref={ref}
+      data-lenis-prevent
       aria-label={label}
       aria-labelledby={labelledBy}
       className={`m-auto open:animate-modal-in open:data-closing:animate-modal-out ${className}`}
