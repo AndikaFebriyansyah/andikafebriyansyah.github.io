@@ -3,7 +3,15 @@ import { experience } from "../data/experience";
 import { useTimelineProgress } from "../hooks/useScroll";
 import { formatMonth } from "../lib/utils";
 import type { TimelineEntry, TimelineIcon } from "../types";
-import { EducationIcon, ExternalLinkIcon, GlobeIcon, TeamIcon, WorkIcon } from "./icons";
+import {
+  CalendarIcon,
+  EducationIcon,
+  ExternalLinkIcon,
+  GlobeIcon,
+  TeamIcon,
+  TrophyIcon,
+  WorkIcon,
+} from "./icons";
 import { GroupHeading, Section } from "./ui";
 
 /* ==========================================================
@@ -24,6 +32,16 @@ const colors: Record<TimelineIcon, string> = {
   work: "[--item-color:#facc15]",
   team: "[--item-color:#ef4444]",
   education: "[--item-color:#22c55e]",
+};
+
+// Warna lencana per label (lencana tidak mengikuti warna ikon di timeline)
+const badgeTone: Record<string, string> = {
+  Organization: "[--badge-color:#ef4444]",
+  Work: "[--badge-color:#3b82f6]",
+  Education: "[--badge-color:#22c55e]",
+  Student: "[--badge-color:#f97316]",
+  Contract: "[--badge-color:#facc15]",
+  Internship: "[--badge-color:#facc15]",
 };
 
 interface Props {
@@ -53,19 +71,22 @@ function TimelineItem({ entry, index }: Props) {
 
       {/* Pembungkus: kolom 1 (kiri) atau 3 (kanan), meluncur masuk saat ikonnya dilewati */}
       <div
-        className={`row-start-1 group-data-ready/timeline:opacity-0 group-data-ready/timeline:transition-[opacity,translate] group-data-ready/timeline:duration-600 group-data-ready/timeline:group-data-passed/item:translate-x-0 group-data-ready/timeline:group-data-passed/item:opacity-100 group-data-ready/timeline:group-data-passed/item:delay-150 ${
+        className={`row-start-1 group-data-ready/timeline:opacity-0 group-data-ready/timeline:transition-[opacity,translate] group-data-ready/timeline:duration-600 group-data-ready/timeline:ease-[cubic-bezier(0.215,0.61,0.355,1)] group-data-ready/timeline:group-data-passed/item:translate-x-0 group-data-ready/timeline:group-data-passed/item:opacity-100 group-data-ready/timeline:group-data-passed/item:delay-150 ${
           isLeft
             ? "col-start-1 group-data-ready/timeline:-translate-x-12"
             : "col-start-3 group-data-ready/timeline:translate-x-12"
         }`}
       >
         {/* Kartu: tanpa latar, garis tepi abu yang berubah warna saat kursor mengarah */}
-        <article className="rounded-[14px] border border-white/20 p-7 text-white transition-colors duration-300 hover:border-(--item-color)">
+        <article className="rounded-[14px] border border-white/20 bg-surface p-7 text-white transition-colors duration-300 hover:border-(--item-color)">
           {/* Baris paling atas: nama organisasi / tempat */}
-          <p className="mb-4 w-fit origin-left text-[1.05rem] font-semibold transition-transform duration-200 hover:scale-105">
+          <p className="mb-2 w-fit origin-left font-display text-[1.3rem] tracking-wider uppercase transition-transform duration-200 [font-synthesis:none] hover:scale-105">
             {entry.org}
           </p>
-
+          <div
+            aria-hidden="true"
+            className="mb-4 h-0.5 rounded-full bg-linear-to-r from-(--item-color) to-transparent"
+          />
           {/* Logo di kiri, jabatan + lencana + tanggal di sebelahnya */}
           <div className="flex items-center gap-5">
             {entry.image && (
@@ -84,37 +105,47 @@ function TimelineItem({ entry, index }: Props) {
               </h4>
 
               <ul className="my-3 flex flex-wrap gap-2">
-                {entry.badges.map((badge) => (
+                {entry.badges.map((badge, i) => (
                   <li
                     key={badge}
-                    className="origin-left cursor-default rounded-full border border-(--item-color) bg-[color-mix(in_srgb,var(--item-color)_14%,transparent)] px-3 py-[0.15rem] text-[0.8rem] font-semibold text-(--item-color) transition-transform duration-200 hover:scale-110"
+                    className={`flex origin-left cursor-default items-center gap-1.5 rounded-full border border-(--badge-color,var(--item-color)) bg-[color-mix(in_srgb,var(--badge-color,var(--item-color))_16%,transparent)] px-3 py-[0.2rem] text-[0.8rem] font-semibold text-(--badge-color,var(--item-color)) transition-transform duration-200 hover:scale-110 ${badgeTone[badge] ?? ""}`}
                   >
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                    {i === 0 && (
+                      <span aria-hidden="true" className="[&_svg]:size-3.5">
+                        {renderIcon()}
+                      </span>
+                    )}
                     {badge}
                   </li>
                 ))}
               </ul>
 
-              <p className="text-[0.95rem]">
-                <time className="font-mono" dateTime={entry.start}>
-                  {formatMonth(entry.start)}
-                </time>
-                {" - "}
-                <time className="font-mono" dateTime={entry.end}>
-                  {formatMonth(entry.end)}
-                </time>
+              <p className="flex items-center gap-2 text-[0.95rem]">
+                <CalendarIcon className="size-4 text-(--item-color)" />
+                <span>
+                  <time className="font-mono" dateTime={entry.start}>
+                    {formatMonth(entry.start)}
+                  </time>
+                  {" – "}
+                  <time className="font-mono" dateTime={entry.end}>
+                    {formatMonth(entry.end)}
+                  </time>
+                </span>
               </p>
             </div>
           </div>
 
           <div className="mt-5">
-            <h5 className="mb-2 text-[1.1rem] font-semibold text-(--item-color)">
+            <h5 className="mb-2 flex items-center gap-2 font-display text-[1.4rem] tracking-wide text-(--item-color) uppercase [font-synthesis:none]">
+              <TrophyIcon className="size-5" />
               Key Achievements
             </h5>
             <ul>
               {entry.achievements.map((text) => (
                 <li
                   key={text}
-                  className="relative mb-[0.4rem] pl-5 text-[0.95rem] leading-[1.45] before:absolute before:top-[0.55em] before:left-0 before:size-2 before:rounded-full before:bg-(--item-color)"
+                  className="relative mb-[0.4rem] pl-5 text-[0.95rem] leading-[1.45] before:absolute before:top-[0.55em] before:left-0 before:size-2 before:rounded-full before:bg-white/45"
                 >
                   {text}
                 </li>
@@ -149,12 +180,19 @@ export default function Experience() {
       <GroupHeading>My Journey</GroupHeading>
       <div
         ref={ref}
-        className="group/timeline relative mt-15 before:absolute before:inset-y-0 before:left-1/2 before:w-0.5 before:-translate-x-1/2 before:bg-white/18 after:absolute after:top-0 after:left-1/2 after:h-(--timeline-progress,0px) after:w-0.5 after:-translate-x-1/2 after:bg-accent"
+        className="group/timeline relative mt-15 before:absolute before:inset-y-0 before:left-1/2 before:w-0.5 before:-translate-x-1/2 before:bg-white/18"
       >
+        {/* Garis oranye: digambar lewat scale supaya ringan (diatur useTimelineProgress) */}
+        <span
+          data-fill
+          aria-hidden="true"
+          className="absolute inset-y-0 left-1/2 w-0.5 origin-top -translate-x-1/2 scale-y-0 bg-accent will-change-transform"
+        />
         {/* Titik bercahaya: putih dulu, lalu berwarna sesuai ikon terakhir yang dilewati */}
         <span
+          data-dot
           aria-hidden="true"
-          className="absolute top-(--timeline-progress,0px) left-1/2 z-2 hidden size-4 -translate-1/2 rounded-full bg-(--dot-color,#fff) shadow-[0_0_14px_var(--dot-color,#fff)] transition-[background-color,box-shadow] duration-300 group-data-ready/timeline:block"
+          className="absolute top-0 left-1/2 z-2 hidden size-4 -translate-1/2 rounded-full bg-(--dot-color,#fff) shadow-[0_0_14px_var(--dot-color,#fff)] transition-[background-color,box-shadow] duration-300 will-change-transform group-data-ready/timeline:block"
         />
         <ol>
           {experience.map((entry, index) => (
