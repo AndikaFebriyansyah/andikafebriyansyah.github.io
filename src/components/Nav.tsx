@@ -12,7 +12,8 @@ export default function Nav() {
 
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
-    lenis.scrollTo(0);
+    e.stopPropagation(); // jangan diteruskan ke penangan anchor Lenis
+    lenis.scrollTo(0, { duration: 1.2 });
   };
 
   return (

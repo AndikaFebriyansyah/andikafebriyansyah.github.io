@@ -47,7 +47,7 @@ export function useActiveSection(ids: readonly string[], fallback = "profile") {
 /* ----- useTimelineProgress: garis dan kartu timeline (dipakai Experience) ----- */
 
 const MARKER = 0.5; // posisi penanda: 0 = atas layar, 0.5 = tengah, 1 = bawah
-const SMOOTH = 1; // delay tambahan garis (0 sampai 1). 1 = tanpa delay tambahan, karena Lenis sudah menghaluskan gulir
+const GLIDE = 0.08; // detik: makin besar garis dan titik makin lambat mengejar gulir (0.2 detik di referensi)
 const DOT_START = "#ffffff"; // warna titik sebelum melewati ikon pertama
 
 // Lompatan ikon: naik sambil membesar, mendarat, lalu memantul kecil
@@ -59,21 +59,24 @@ const JUMP: Keyframe[] = [
   { transform: "translateY(0) scale(1)" },
 ];
 const JUMP_OPTIONS: KeyframeAnimationOptions = {
-  duration: 600,
+  duration: 1500,
   easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
 };
 
 /**
- * Mengisi --timeline-progress (tinggi garis oranye) dan --dot-color (warna titik),
- * memasang data-ready pada timeline, dan data-passed pada item yang ikonnya
- * sudah dilewati garis. Ikon melompat setiap kali statusnya berubah, baik saat
- * gulir turun maupun naik. Posisi diukur sekali (dan saat ukuran berubah),
- * bukan di setiap frame.
+ * Menggerakkan garis oranye ([data-fill]) dan titik ([data-dot]). Posisi tujuan
+ * mengikuti gulir Lenis, lalu garis dan titik meluncur halus mengejarnya
+ * (peredam eksponensial, tidak bergantung kecepatan frame). Garis memakai scale
+ * dan titik memakai translateY supaya ringan. Item yang ikonnya sudah dilewati
+ * diberi data-passed, dan ikon melompat setiap kali statusnya berubah, baik
+ * saat gulir turun maupun naik. Posisi diukur sekali (dan saat ukuran berubah).
  */
 export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const timeline = ref.current;
-    if (!timeline) return;
+    const fill = timeline?.querySelector<HTMLElement>("[data-fill]");
+    const dot = timeline?.querySelector<HTMLElement>("[data-dot]");
+    if (!timeline || !fill || !dot) return;
 
     const items = [...timeline.querySelectorAll<HTMLElement>("[data-item]")];
     const nodes = items.map((item) => item.querySelector<HTMLElement>("[data-node]")!);
@@ -84,6 +87,12 @@ export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
     let top = 0; // posisi atas timeline dari atas halaman (px)
     let height = 1; // tinggi timeline (px)
     let nodeYs: number[] = []; // posisi tengah tiap ikon dari atas timeline (px)
+    let goal = 0; // posisi tujuan (px), mengikuti gulir
+    let shown = 0; // posisi yang sedang digambar (px), meluncur menuju goal
+    let lastTime = 0;
+    let frame = 0;
+    let colorIndex = -2; // ikon terakhir yang dipakai untuk warna titik
+    let animateJump = false; // gambar pertama tidak melompat
 
     const measure = () => {
       const rect = timeline.getBoundingClientRect();
@@ -95,57 +104,66 @@ export function useTimelineProgress(ref: RefObject<HTMLElement | null>) {
       });
     };
 
-    timeline.setAttribute("data-ready", "");
-    let frame = 0;
-    let current = NaN; // panjang garis yang sedang ditampilkan (px)
-    let animateJump = false; // pembacaan pertama tidak melompat
+    const readGoal = () => {
+      goal = Math.min(Math.max(scrollY + innerHeight * MARKER - top, 0), height);
+    };
 
-    const render = () => {
-      frame = 0;
-      const goal = Math.min(Math.max(scrollY + innerHeight * MARKER - top, 0), height);
-
-      if (Number.isNaN(current)) current = goal;
-      else current += (goal - current) * SMOOTH;
-      if (Math.abs(goal - current) < 0.5) current = goal;
-
-      timeline.style.setProperty("--timeline-progress", `${current}px`);
+    const paint = () => {
+      fill.style.scale = `1 ${shown / height}`;
+      dot.style.transform = `translateY(${shown}px)`;
 
       let lastPassed = -1;
       items.forEach((item, i) => {
-        const passed = nodeYs[i] <= current;
+        const passed = nodeYs[i] <= shown;
         if (passed !== item.hasAttribute("data-passed")) {
           if (animateJump) nodes[i].animate(JUMP, JUMP_OPTIONS);
           item.toggleAttribute("data-passed", passed);
         }
         if (passed) lastPassed = i;
       });
-      timeline.style.setProperty(
-        "--dot-color",
-        lastPassed >= 0 ? itemColors[lastPassed] : DOT_START,
-      );
 
-      // Lanjut selama garis belum sampai di posisi gulir
-      if (current !== goal) frame = requestAnimationFrame(render);
+      if (lastPassed !== colorIndex) {
+        colorIndex = lastPassed;
+        dot.style.setProperty("--dot-color", lastPassed >= 0 ? itemColors[lastPassed] : DOT_START);
+      }
     };
 
-    const start = () => {
-      if (!frame) frame = requestAnimationFrame(render);
+    // Satu loop untuk semua sumber gulir; berhenti sendiri saat sudah sampai
+    const step = (now: number) => {
+      frame = 0;
+      const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
+      lastTime = now;
+      readGoal();
+      shown += (goal - shown) * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(goal - shown) < 0.3) shown = goal;
+      paint();
+      if (shown !== goal) frame = requestAnimationFrame(step);
     };
 
-    const onResize = () => {
-      measure();
-      start();
+    const update = () => {
+      if (frame) return;
+      lastTime = performance.now();
+      frame = requestAnimationFrame(step);
     };
 
+    timeline.setAttribute("data-ready", "");
     measure();
-    render();
+    readGoal();
+    shown = goal; // posisi awal langsung, tanpa meluncur
+    paint();
     animateJump = true;
-    addEventListener("scroll", start, { passive: true });
-    const observer = new ResizeObserver(onResize);
+
+    const stopLenis = lenis.on("scroll", update);
+    addEventListener("scroll", update, { passive: true }); // cadangan: scrollbar atau keyboard
+    const observer = new ResizeObserver(() => {
+      measure();
+      update();
+    });
     observer.observe(timeline);
     return () => {
       cancelAnimationFrame(frame);
-      removeEventListener("scroll", start);
+      stopLenis();
+      removeEventListener("scroll", update);
       observer.disconnect();
       timeline.removeAttribute("data-ready");
     };
