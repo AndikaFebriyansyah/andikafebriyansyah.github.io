@@ -1,8 +1,20 @@
-export type ProjectStatus = "WORK" | "WORKSHOP" | "THESIS" | "COMPETITION";
+export type ProjectStatus =
+  "FREELANCE" | "INTERNSHIP" | "RESEARCH" | "WORKSHOP" | "UNDERGRADUATE THESIS" | "COMPETITION";
 
 export interface ProjectImage {
   src: string;
-  alt: string;
+  /** Jarak dari atas panggung galeri, mis. "10%" (boleh negatif, mis. "-5%") */
+  top?: string;
+  /** Jarak dari kiri panggung galeri, mis. "36%" */
+  left?: string;
+  /** Lebar foto sebagai persen panggung, mis. "60%" */
+  width?: string;
+  /** Opsional: tinggi foto sebagai persen panggung, mis. "50%" (jika kosong mengikuti rasio) */
+  height?: string;
+  /** Rasio foto bila tinggi tidak diisi, mis. "9 / 10" atau "16 / 9" */
+  ratio?: string;
+  /** Urutan tumpuk: angka lebih besar berada di depan. Bawaan: foto belakang 0, foto depan 1 */
+  z?: number;
 }
 
 export interface Project {
@@ -11,6 +23,8 @@ export interface Project {
   statusColor: string;
   year: string;
   org: string;
+  /** Opsional: ukuran baris "tahun | organisasi" di kartu */
+  orgSize?: string;
   /** Satu elemen = satu baris judul */
   title: string[];
   /** Opsional: ukuran judul khusus (mis. judul skripsi yang panjang) */
@@ -18,12 +32,19 @@ export interface Project {
   labelY?: string;
   summary: string;
   banner: string;
-  gallery?: { back: ProjectImage; front: ProjectImage };
+  /** aspect = rasio lebar / tinggi panggung galeri, mis. "4 / 5" (bawaan) atau "1 / 1" */
+  gallery?: { aspect?: string; back: ProjectImage; front: ProjectImage };
   detail: {
     title: string;
     responsibilities: string;
     techStack: string[];
     githubUrl: string;
+    period?: string;
+    overview?: string;
+    features?: string[];
+    problem?: string;
+    approach?: string;
+    outcome?: string;
   };
 }
 

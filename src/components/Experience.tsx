@@ -87,6 +87,7 @@ function TimelineItem({ entry, index }: Props) {
             aria-hidden="true"
             className="mb-4 h-0.5 rounded-full bg-linear-to-r from-(--item-color) to-transparent"
           />
+          
           {/* Logo di kiri, jabatan + lencana + tanggal di sebelahnya */}
           <div className="flex items-center gap-5">
             {entry.image && (

@@ -1,4 +1,6 @@
-import type { SVGProps } from "react";
+import type { CSSProperties, SVGProps } from "react";
+import { skillCategories } from "../data/skills";
+import type { Skill } from "../types";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -141,3 +143,140 @@ export const TrophyIcon = (props: IconProps) => (
     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
   </Icon>
 );
+
+/* ----- TechStack: ikon tech stack di pop up proyek ----- */
+
+const chip =
+  "M12 20v2 M12 2v2 M17 20v2 M17 2v2 M2 12h2 M2 17h2 M2 7h2 M20 12h2 M20 17h2 M20 7h2 M7 20v2 M7 2v2 M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 8h8v8H8z";
+
+// Ikon yang tidak ada di daftar Skills
+const extras: Skill[] = [
+  {
+    name: "Wi-Fi",
+    style: "line",
+    color: "#0ea5e9",
+    icon: "M12 20h.01 M2 8.82a15 15 0 0 1 20 0 M5 12.859a10 10 0 0 1 14 0 M8.5 16.429a5 5 0 0 1 7 0",
+  },
+  {
+    name: "PS3 Controller",
+    style: "line",
+    color: "#2563eb",
+    icon: "M6 11h4 M8 9v4 M15 12h.01 M18 10h.01 M17.32 5H6.68a4 4 0 0 0-3.978 3.59C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.500-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.41A4 4 0 0 0 17.32 5z",
+  },
+  {
+    name: "Bluetooth",
+    style: "line",
+    color: "#0082fc",
+    icon: "M7 7l10 10-5 5V2l5 5L7 17",
+  },
+  { name: "BTS7960", style: "line", color: "#dc2626", icon: chip },
+  {
+    name: "Worm Gear Motor",
+    style: "line",
+    color: "#d97706",
+    icon: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M12 19a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9 7 7 M17 17l2.1 2.1 M19.1 4.9 17 7 M7 17l-2.1 2.1",
+  },
+  {
+    name: "WebSocket",
+    style: "line",
+    color: "#10b981",
+    icon: "M8 3 4 7l4 4 M4 7h16 M16 21l4-4-4-4 M20 17H4",
+  },
+  {
+    name: "Angle Sensor",
+    style: "line",
+    color: "#8b5cf6",
+    icon: "M3 20h18 M3 20 15 6 M10 20a7 7 0 0 0-2.4-5.3",
+  },
+  { name: "LCD I2C", style: "line", color: "#0284c7", icon: "M3 6h18v12H3z M6 10h12 M6 14h8" },
+  {
+    name: "MicroSD",
+    style: "line",
+    color: "#ea580c",
+    icon: "M6 2h9l3 3v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z M9 6v3 M12 6v3 M15 7v2",
+  },
+  {
+    name: "BH1750",
+    style: "line",
+    color: "#eab308",
+    icon: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4",
+  },
+  {
+    name: "MQ-2 / MQ-7 / MQ-135",
+    style: "line",
+    color: "#06b6d4",
+    icon: "M12.8 19.6A2 2 0 1 0 14 16H2 M17.5 8a2.5 2.5 0 1 1 2 4H2 M9.8 4.4A2 2 0 1 1 11 8H2",
+  },
+  {
+    name: "Dust Sensor",
+    style: "line",
+    color: "#a16207",
+    icon: "M5 7h.01 M12 5h.01 M18 8h.01 M8 12h.01 M15 13h.01 M5 17h.01 M11 19h.01 M19 18h.01",
+  },
+  {
+    name: "DFRobot O2",
+    style: "line",
+    color: "#0ea5e9",
+    icon: "M8 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M15 11a2 2 0 1 1 4 0c0 2-4 3-4 6h4",
+  },
+  {
+    name: "AS608",
+    style: "line",
+    color: "#2563eb",
+    icon: "M5 11a7 7 0 0 1 14 0v3 M8 20a12 12 0 0 1-1-5v-4a5 5 0 0 1 10 0v4a5 5 0 0 0 1 3 M12 11v4a9 9 0 0 0 2 6",
+  },
+  {
+    name: "HC-SR04",
+    style: "line",
+    color: "#0891b2",
+    icon: "M7 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M17 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  },
+  {
+    name: "HW-201",
+    style: "line",
+    color: "#dc2626",
+    icon: "M5 12h.01 M9 8a6 6 0 0 1 0 8 M13 5a10 10 0 0 1 0 14 M17 2a14 14 0 0 1 0 20",
+  },
+  { name: "SG90", style: "line", color: "#1d4ed8", icon: "M4 9h16v11H4z M9 9V6h6v3 M12 6V3h6" },
+  { name: "OLED", style: "line", color: "#0d9488", icon: "M3 5h18v14H3z M7 10h10 M7 14h6" },
+];
+
+/** Ikon tanpa bingkai: abu-abu, lalu berwarna dan menampilkan nama di bawahnya saat disorot. */
+export function TechStack({ items }: { items: string[] }) {
+  const all = [...skillCategories.flatMap((category) => category.items), ...extras];
+
+  return (
+    <ul className="flex flex-wrap gap-4 pt-1 pb-7">
+      {items.map((name) => {
+        // Nama yang belum terdaftar memakai ikon chip
+        const tech: Skill = all.find((skill) => skill.name === name) ?? {
+          name,
+          icon: chip,
+          style: "line",
+          color: "#12203a",
+        };
+        const isLine = tech.style === "line";
+
+        return (
+          <li
+            key={name}
+            tabIndex={0}
+            className="group relative cursor-pointer"
+            style={{ "--tech-color": tech.color } as CSSProperties}
+          >
+            <Icon
+              className="size-8 text-[#8a97ab] transition duration-200 group-hover:scale-115 group-hover:text-(--tech-color) group-focus:scale-115 group-focus:text-(--tech-color)"
+              fill={isLine ? "none" : "currentColor"}
+              stroke={isLine ? "currentColor" : "none"}
+            >
+              <path d={tech.icon} />
+            </Icon>
+            <span className="pointer-events-none absolute top-full left-1/2 mt-1.5 -translate-x-1/2 rounded-md bg-[#12203a] px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus:opacity-100">
+              {name}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

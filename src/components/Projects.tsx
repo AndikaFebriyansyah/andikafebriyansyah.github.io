@@ -2,10 +2,95 @@ import { useState, type CSSProperties } from "react";
 import { projects } from "../data/projects";
 import { useInView } from "../hooks/useAnimation";
 import type { Project } from "../types";
-import { CloseIcon } from "./icons";
-import { Modal, Reveal, Section } from "./ui";
+import { CloseIcon, TechStack } from "./icons";
+import { GroupHeading, Modal, Reveal, Section } from "./ui";
 
-/* ----- ProjectModal: isi pop up detail proyek (kotak dan animasinya dari Modal di ui.tsx) ----- */
+/* ----- Gallery: dua foto bertumpuk, dipakai di kartu dan di pop up ----- */
+
+// Foto turun 40px dan transparan sampai galeri terlihat (hanya di kartu)
+const shot =
+  "absolute block max-w-none rounded-2xl object-cover brightness-[0.7] shadow-[0_16px_48px_rgba(0,0,0,0.4)] transition-[opacity,translate] duration-800 ease-in-out group-data-[reveal=hidden]/gallery:translate-y-10 group-data-[reveal=hidden]/gallery:opacity-0";
+
+// Posisi bawaan bila data tidak mengisinya: [foto belakang, foto depan]
+const defaults = [
+  { top: "8%", left: "0%", width: "60%", ratio: "9 / 10" },
+  { top: "32%", left: "36%", width: "60%", ratio: "9 / 10" },
+];
+
+// className dari pemanggil WAJIB berisi posisi dan ukuran panggung
+function Gallery({
+  gallery,
+  className = "",
+}: {
+  gallery: NonNullable<Project["gallery"]>;
+  className?: string;
+}) {
+  const images = [gallery.back, gallery.front];
+
+  return (
+    <div
+      className={`isolate aspect-(--aspect) ${className}`}
+      style={{ "--aspect": gallery.aspect ?? "4 / 5" } as CSSProperties}
+    >
+      {images.map((image, i) => (
+        <img
+          key={image.src}
+          className={`${shot} ${i === 1 ? "delay-[0.25s]" : ""}`}
+          style={{
+            top: image.top ?? defaults[i].top,
+            left: image.left ?? defaults[i].left,
+            width: image.width ?? defaults[i].width,
+            height: image.height,
+            aspectRatio: image.ratio ?? defaults[i].ratio,
+            zIndex: image.z ?? i,
+          }}
+          src={image.src}
+          width={800}
+          height={890}
+          loading="lazy"
+        />
+      ))}
+    </div>
+  );
+}
+
+/* ----- ProjectDetails: bagian panjang di pop up. Field kosong tidak ditampilkan ----- */
+
+const headingClass =
+  "mb-2 font-display text-[1.6rem] font-normal tracking-wide uppercase [font-synthesis:none]";
+
+function ProjectDetails({ detail }: { detail: Project["detail"] }) {
+  const { overview, features, problem, approach, outcome } = detail;
+
+  const text = (title: string, body?: string) =>
+    body && (
+      <section>
+        <h4 className={headingClass}>{title}</h4>
+        <p className="text-justify leading-relaxed hyphens-auto text-[#33425b]">{body}</p>
+      </section>
+    );
+
+  return (
+    <div className="mt-6 grid gap-6">
+      {text("Overview", overview)}
+      {features && (
+        <section>
+          <h4 className={headingClass}>Key features</h4>
+          <ul className="list-disc space-y-1 pl-5 leading-relaxed text-[#33425b]">
+            {features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {text("Problem", problem)}
+      {text("Approach", approach)}
+      {text("Outcome", outcome)}
+    </div>
+  );
+}
+
+/* ----- ProjectModal: isi pop up detail proyek ----- */
 
 interface Props {
   project: Project;
@@ -17,6 +102,14 @@ const buttonBase =
   "inline-block cursor-pointer rounded-lg border-2 border-[#12203a] px-6.5 py-2.5 font-bold transition-colors duration-200";
 const buttonSolid = `${buttonBase} bg-[#12203a] text-white hover:opacity-85`;
 const buttonOutline = `${buttonBase} bg-transparent text-[#12203a] hover:bg-[#12203a] hover:text-white`;
+
+// Label kecil di pop up (Responsibilities, Tech stack)
+const labelClass =
+  "mb-1 font-display text-[1.15rem] font-normal tracking-wide uppercase [font-synthesis:none]";
+
+// Ukuran tulisan di banner pop up (berlaku untuk SEMUA kartu)
+const bannerOrgSize = "text-[3.2rem]";
+const bannerYearSize = "text-base";
 
 function ProjectModal({ project, open, onClose }: Props) {
   const { detail } = project;
@@ -35,46 +128,65 @@ function ProjectModal({ project, open, onClose }: Props) {
             type="button"
             aria-label="Close dialog"
             onClick={close}
-            className="absolute top-3 right-3 grid size-9 flex-none cursor-pointer place-items-center rounded-full bg-[rgba(18,32,58,0.75)] text-white transition-colors duration-200 hover:bg-[#12203a] focus-visible:bg-[#12203a]"
+            className="absolute top-3 right-3 z-10 grid size-9 flex-none cursor-pointer place-items-center rounded-full bg-[rgba(18,32,58,0.75)] text-white transition-colors duration-200 hover:bg-[#12203a] focus-visible:bg-[#12203a]"
           >
             <CloseIcon />
           </button>
 
-          <img
-            className="block aspect-16/7 h-auto w-full object-cover"
-            src={project.banner}
-            width={1200}
-            height={525}
-            loading="lazy"
-            alt=""
-          />
+          {/* Banner: nama organisasi + periode di kiri bawah, galeri di kanan */}
+          <div className="relative aspect-16/8 w-full overflow-hidden">
+            <img
+              className="absolute inset-0 size-full object-cover"
+              src={project.banner}
+              width={1200}
+              height={525}
+              loading="lazy"
+              alt=""
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-linear-to-t from-black/75 via-black/35 to-black/20"
+            />
+
+            <div className="absolute bottom-6 left-8 z-10 text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.5)]">
+              <p className={`font-display leading-none uppercase ${bannerOrgSize}`}>
+                {project.org}
+              </p>
+              <p className={`mt-2 font-display tracking-widest uppercase ${bannerYearSize}`}>
+                {detail.period ?? project.year}
+              </p>
+            </div>
+
+            {project.gallery && (
+              <Gallery
+                gallery={project.gallery}
+                className="absolute top-1/2 right-8 h-[88%] -translate-y-1/2"
+              />
+            )}
+          </div>
 
           <div className="px-8 pt-6 pb-8">
-            <h3 id={titleId} className="mb-4 text-[1.6rem] text-[#12203a]">
+            <h3
+              id={titleId}
+              className="mb-6 text-center font-display text-[2rem] leading-tight font-normal text-[#12203a] uppercase [font-synthesis:none]"
+            >
               {detail.title}
             </h3>
 
             <dl className="grid grid-cols-2 gap-x-8 gap-y-4">
               <div>
-                <dt className="mb-1 font-bold">Responsibilities</dt>
+                <dt className={labelClass}>Responsibilities</dt>
                 <dd className="text-[#33425b]">{detail.responsibilities}</dd>
               </div>
               <div>
-                <dt className="mb-1 font-bold">Tech stack</dt>
+                <dt className={labelClass}>Tech stack</dt>
                 <dd>
-                  <ul className="flex flex-wrap gap-2">
-                    {detail.techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded-full bg-[#e3ecf8] px-3 py-0.5 text-sm text-[#12203a]"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  <TechStack items={detail.techStack} />
                 </dd>
               </div>
             </dl>
+
+            <ProjectDetails detail={detail} />
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" className={buttonSolid} onClick={close}>
@@ -98,17 +210,13 @@ function ProjectModal({ project, open, onClose }: Props) {
 
 /* ----- ProjectCard: satu kartu proyek ----- */
 
-// Dipakai bersama oleh kedua foto galeri. Foto turun 40px dan transparan sampai galeri terlihat.
-const shot =
-  "absolute block h-auto max-w-none aspect-[9/10] object-cover shadow-[0_16px_48px_rgba(0,0,0,0.4)] transition-[opacity,translate] duration-800 ease-in-out group-data-[reveal=hidden]/gallery:translate-y-10 group-data-[reveal=hidden]/gallery:opacity-0";
-
 function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
   const { ref: galleryRef, state: galleryState } = useInView<HTMLDivElement>();
 
-  // Nilai yang berbeda per proyek, dibaca oleh class Tailwind di bawah
   const style = {
     "--status-color": project.statusColor,
+    ...(project.orgSize && { "--org-size": project.orgSize }),
     ...(project.labelY && { "--label-y": project.labelY }),
     ...(project.titleSize && { "--title-size": project.titleSize }),
   } as CSSProperties;
@@ -135,9 +243,9 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
 
         <div>
-          <p className="mb-2 flex transform-[translateY(var(--label-y,-20px))] items-center gap-[0.5em] pt-4 pb-20 font-display text-[3.5rem] leading-none text-white uppercase">
+          <p className="mb-2 flex transform-[translateY(var(--label-y,-20px))] items-center gap-[0.5em] pt-4 pb-20 font-display text-(length:--org-size,3.5rem) leading-none text-white uppercase">
             <span>{project.year}</span>
-            <span className="before:mr-[0.3em] before:inline-block before:h-[0.95em] before:w-[0.1em] before:bg-current before:align-[-0.1em]">
+            <span className="whitespace-nowrap before:mr-[0.3em] before:inline-block before:h-[0.95em] before:w-[0.1em] before:bg-current before:align-[-0.1em]">
               {project.org}
             </span>
           </p>
@@ -148,7 +256,7 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </h3>
 
-          <p className="mb-8 max-w-160 transform-[translateY(-60px)] py-4 font-body text-[1.3rem] leading-[1.4] text-white">
+          <p className="mb-8 max-w-160 transform-[translateY(-60px)] py-4 text-justify font-body text-[1.3rem] leading-[1.4] hyphens-auto text-white">
             {project.summary}
           </p>
 
@@ -166,21 +274,9 @@ function ProjectCard({ project }: { project: Project }) {
       {/* ===== Galeri foto bertumpuk (hanya jika datanya ada) ===== */}
       {project.gallery && (
         <div className="group/gallery relative" data-reveal={galleryState} ref={galleryRef}>
-          <img
-            className={`${shot} top-[13%] left-0 w-[60%]`}
-            src={project.gallery.back.src}
-            alt={project.gallery.back.alt}
-            width={800}
-            height={890}
-            loading="lazy"
-          />
-          <img
-            className={`${shot} top-[40%] left-[36%] z-1 w-[60%] delay-[0.25s]`}
-            src={project.gallery.front.src}
-            alt={project.gallery.front.alt}
-            width={800}
-            height={890}
-            loading="lazy"
+          <Gallery
+            gallery={project.gallery}
+            className="absolute inset-x-0 top-1/2 w-full -translate-y-1/2"
           />
         </div>
       )}
@@ -195,10 +291,8 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
-      <Reveal as="p" className="mx-auto mb-12 max-w-[60ch] text-center text-2xl text-white">
-        Portfolio from Competition, Work, Coursework and Research
-      </Reveal>
-      <div className="grid gap-14">
+      <GroupHeading>List of Featured Portfolio</GroupHeading>
+      <div className="mt-8 grid gap-14">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}
