@@ -67,7 +67,7 @@ export const experience: TimelineEntry[] = [
     description:
       "Internship at the Cyber Defense Center (Pushansiber), replacing manual visitor registration with an IoT-based system.",
     achievements: [
-      "Designed an IoT-based biometric attendance system to close security gaps in manual registration.",
+      "Developed an IoT-based biometric attendance system to close security gaps in manual registration.",
       "Implemented it with an ESP32 and AS608 fingerprint sensor, integrated with Google Workspace for real-time logging.",
     ],
     link: {

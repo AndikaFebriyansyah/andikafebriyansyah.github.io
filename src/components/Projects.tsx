@@ -1,15 +1,14 @@
 import { useState, type CSSProperties } from "react";
 import { projects } from "../data/projects";
-import { useInView } from "../hooks/useAnimation";
-import type { Project } from "../types";
+import type { Project, ProjectImage } from "../types";
 import { CloseIcon, TechStack } from "./icons";
 import { GroupHeading, Modal, Reveal, Section } from "./ui";
 
 /* ----- Gallery: dua foto bertumpuk, dipakai di kartu dan di pop up ----- */
 
-// Foto turun 40px dan transparan sampai galeri terlihat (hanya di kartu)
+// Foto ikut fade bersama kartunya (Reveal), tanpa animasi sendiri
 const shot =
-  "absolute block max-w-none rounded-2xl object-cover brightness-[0.7] shadow-[0_16px_48px_rgba(0,0,0,0.4)] transition-[opacity,translate] duration-800 ease-in-out group-data-[reveal=hidden]/gallery:translate-y-10 group-data-[reveal=hidden]/gallery:opacity-0";
+  "absolute block max-w-none rounded-2xl object-cover brightness-[0.7] shadow-[0_16px_48px_rgba(0,0,0,0.4)]";
 
 // Posisi bawaan bila data tidak mengisinya: [foto belakang, foto depan]
 const defaults = [
@@ -25,7 +24,9 @@ function Gallery({
   gallery: NonNullable<Project["gallery"]>;
   className?: string;
 }) {
-  const images = [gallery.back, gallery.front];
+  const images = [gallery.back, gallery.front].filter((image): image is ProjectImage =>
+    Boolean(image),
+  );
 
   return (
     <div
@@ -35,7 +36,7 @@ function Gallery({
       {images.map((image, i) => (
         <img
           key={image.src}
-          className={`${shot} ${i === 1 ? "delay-[0.25s]" : ""}`}
+          className={shot}
           style={{
             top: image.top ?? defaults[i].top,
             left: image.left ?? defaults[i].left,
@@ -212,7 +213,6 @@ function ProjectModal({ project, open, onClose }: Props) {
 
 function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
-  const { ref: galleryRef, state: galleryState } = useInView<HTMLDivElement>();
 
   const style = {
     "--status-color": project.statusColor,
@@ -273,7 +273,7 @@ function ProjectCard({ project }: { project: Project }) {
 
       {/* ===== Galeri foto bertumpuk (hanya jika datanya ada) ===== */}
       {project.gallery && (
-        <div className="group/gallery relative" data-reveal={galleryState} ref={galleryRef}>
+        <div className="relative">
           <Gallery
             gallery={project.gallery}
             className="absolute inset-x-0 top-1/2 w-full -translate-y-1/2"

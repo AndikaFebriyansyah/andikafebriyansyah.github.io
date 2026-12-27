@@ -239,6 +239,66 @@ const extras: Skill[] = [
   },
   { name: "SG90", style: "line", color: "#1d4ed8", icon: "M4 9h16v11H4z M9 9V6h6v3 M12 6V3h6" },
   { name: "OLED", style: "line", color: "#0d9488", icon: "M3 5h18v14H3z M7 10h10 M7 14h6" },
+  {
+    name: "DS3231",
+    style: "line",
+    color: "#7c3aed",
+    icon: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2",
+  },
+  {
+    name: "Google Apps Script",
+    style: "line",
+    color: "#4285f4",
+    icon: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M10 13l-2 2 2 2 M14 13l2 2-2 2",
+  },
+  {
+    name: "PySerial",
+    style: "line",
+    color: "#3776ab",
+    icon: "M12 2v16 M9 5l3-3 3 3 M12 22a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M12 15l-5-3V9 M5 5h4v4H5z M12 13l5-3V8 M17 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  },
+  {
+    name: "NEMA 23",
+    style: "line",
+    color: "#475569",
+    icon: "M4 4h16v16H4z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 11.5v1 M6.5 6.5h.01 M17.5 6.5h.01 M6.5 17.5h.01 M17.5 17.5h.01",
+  },
+  {
+    name: "TB6600",
+    style: "line",
+    color: "#16a34a",
+    icon: "M4 3h16v13H4z M8 3v13 M12 3v13 M16 3v13 M6 16v5 M10 16v5 M14 16v5 M18 16v5",
+  },
+  {
+    name: "Relay",
+    style: "line",
+    color: "#2563eb",
+    icon: "M3 16h5 M16 16h5 M8 16l8-6 M8 16h.01 M16 16h.01 M7 4h10v4H7z",
+  },
+  {
+    name: "Solenoid Valve",
+    style: "line",
+    color: "#7c3aed",
+    icon: "M8 3h8v6H8z M12 9v4 M3 13l9 4-9 4z M21 13l-9 4 9 4z",
+  },
+  {
+    name: "Pneumatic Gripper",
+    style: "line",
+    color: "#64748b",
+    icon: "M8 3h8v7H8z M5 10h14 M7 10v5l3 3v3 M17 10v5l-3 3v3",
+  },
+  {
+    name: "IR Sensor",
+    style: "line",
+    color: "#dc2626",
+    icon: "M3 9h5v6H3z M11 8a6 6 0 0 1 0 8 M14.500 5a10 10 0 0 1 0 14 M18 2a14 14 0 0 1 0 20",
+  },
+  {
+    name: "Proximity Sensor",
+    style: "line",
+    color: "#eab308",
+    icon: "M3 8h10v8H3z M13 10h3v4h-3z M20 6v12",
+  },
 ];
 
 /** Ikon tanpa bingkai: abu-abu, lalu berwarna dan menampilkan nama di bawahnya saat disorot. */
@@ -246,7 +306,7 @@ export function TechStack({ items }: { items: string[] }) {
   const all = [...skillCategories.flatMap((category) => category.items), ...extras];
 
   return (
-    <ul className="flex flex-wrap gap-4 pt-1 pb-7">
+    <ul className="flex flex-wrap gap-x-4 gap-y-8 pt-1 pb-7">
       {items.map((name) => {
         // Nama yang belum terdaftar memakai ikon chip
         const tech: Skill = all.find((skill) => skill.name === name) ?? {

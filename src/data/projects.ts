@@ -1,57 +1,58 @@
 import { asset } from "../lib/utils";
-import { site } from "./links";
 import type { Project } from "../types";
-
-// TODO: Responsibilities dan techStack di bawah masih teks sementara yang sama
-// untuk semua proyek (dari index.html lama). Ganti sesuai kenyataan.
 
 export const projects: Project[] = [
   {
-    id: "pick-and-place-poltek",
+    id: "pick-and-place",
     status: "FREELANCE",
     statusColor: "#ffd310",
     year: "2026",
     org: "POLTEK",
-    title: ["Pick and Place Robot"],
-    summary: "Programmed ESP32 firmware to control an automated item picking robot.",
+    title: ["Automated Pick and Place Robot"],
+    summary:
+      "Developed ESP32 firmware to control an automated item-picking robot, integrated with a website for real-time monitoring.",
     banner: asset("images/projects/automation/automation-bg.webp"),
+    gallery: {
+      aspect: "1 / 1",
+      back: {
+        src: asset("images/projects/automation/automation-schematic.webp"),
+        top: "5%",
+        left: "5%",
+        width: "90%",
+        ratio: "1580 / 1500",
+      },
+    },
     detail: {
-      title: "Pick and Place Robot",
-      responsibilities: "Embedded Dev",
+      title: "Automated Pick and Place Robot",
+      responsibilities: "Embedded, IoT, and Web Development; Circuit Design",
       techStack: [
         "ESP32",
-        "BTS7960",
-        "Worm Gear Motor",
-        "Wi-Fi",
+        "NEMA 23",
+        "TB6600",
+        "Relay",
+        "Solenoid Valve",
+        "Pneumatic Gripper",
+        "IR Sensor",
+        "Proximity Sensor",
         "Arduino IDE",
-        "MIT App Inventor",
+        "Cirkit Designer",
       ],
-      githubUrl: site.github,
+      period: "November 2026 - Present",
+      overview:
+        "An automated robot that picks items from a moving conveyor and places them on the other side. An ESP32 controls a NEMA 23 stepper arm and a pneumatic gripper, using an infrared sensor to detect incoming items.",
+      features: [
+        "Automatic homing to 0 degrees with a proximity sensor at startup.",
+        "Timed gripping after item detection, followed by a 180-degree transfer.",
+        "Non-blocking control, so sensors and buttons stay responsive while the arm moves.",
+        "Stop button that finishes the current cycle before stopping.",
+        "Hardware emergency stop that cuts actuator power independently of the program.",
+      ],
+      outcome:
+        "In progress. The wiring design, circuit simulation, component tests, and full system code are complete. Website integration is the next step.",
+      githubUrl: "https://github.com/AndikaFebriyansyah/Pick-and-Place-Robot",
     },
   },
-  {
-    id: "plts-bbpvp-bekasi",
-    status: "WORKSHOP",
-    statusColor: "#26ff0a",
-    year: "2026",
-    org: "BBPVP BEKASI",
-    title: ["Implementation of an Off-Grid Solar Power System"],
-    summary: "Implementing a system ranging from solar panels to lighting loads.",
-    banner: asset("images/projects/plts/plts-bg.webp"),
-    detail: {
-      title: "Implementation of an Off-Grid Solar Power System",
-      responsibilities: "Embedded Dev",
-      techStack: [
-        "ESP32",
-        "BTS7960",
-        "Worm Gear Motor",
-        "Wi-Fi",
-        "Arduino IDE",
-        "MIT App Inventor",
-      ],
-      githubUrl: site.github,
-    },
-  },
+
   {
     id: "snn-upnvj",
     status: "UNDERGRADUATE THESIS",
@@ -62,49 +63,112 @@ export const projects: Project[] = [
       "OPTIMIZATION OF FINGERPRINT RECOGNITION SYSTEM PERFORMANCE ON OPTICAL FINGERPRINT SENSOR USING SIAMESE NEURAL NETWORK (SNN)",
     ],
     titleSize: "2rem",
-    labelY: "20px",
     summary:
-      "Designing and implementing a fingerprint recognition system using Siamese Neural Networks.",
+      "Developed and implemented a fingerprint recognition system using Siamese Neural Networks.",
     banner: asset("images/projects/skripsi/skripsi-bg.webp"),
+    gallery: {
+      aspect: "1 / 1",
+      back: {
+        src: asset("images/projects/skripsi/skripsi-dashboard.webp"),
+        top: "-3%",
+        left: "-5%",
+        width: "90%",
+        ratio: "450 / 250",
+        z: 0,
+      },
+      front: {
+        src: asset("images/projects/skripsi/skripsi-hardware.webp"),
+        top: "45%",
+        left: "45%",
+        width: "60%",
+        ratio: "300 / 300",
+        z: 1,
+      },
+    },
     detail: {
       title:
         "Optimization of Fingerprint Recognition System Performance on Optical Fingerprint Sensor Using Siamese Neural Network (SNN)",
-      responsibilities: "Embedded Dev",
+      responsibilities: "AI, Embedded, and Web Development; Circuit and 3D Design",
       techStack: [
+        "Siamese Neural Network",
+        "PyTorch",
+        "PySerial",
+        "Google Colab",
+        "Kaggle",
         "ESP32",
-        "BTS7960",
-        "Worm Gear Motor",
-        "Wi-Fi",
+        "AS608",
         "Arduino IDE",
-        "MIT App Inventor",
+        "Next.js",
+        "Flask",
+        "SQLite",
+        "VS Code",
+        "Cirkit Designer",
+        "Fusion 360",
       ],
-      githubUrl: site.github,
+      period: "September 2025 - July 2026",
+      problem:
+        "The AS608 optical fingerprint sensor performs poorly on dry, wet, and oily fingers because its internal matching algorithm relies heavily on clear ridge patterns, so registered users are often rejected.",
+      approach:
+        "I designed the circuit and 3D casing, developed ESP32 firmware to send fingerprint images to a laptop via USB, and developed a local web dashboard. I also developed an AI model using a Siamese Neural Network (SNN) to match fingerprints and identify users.",
+      outcome:
+        "In tests with 10 participants and four finger conditions, the SNN model improved average accuracy from 66.25% to 87.5%. It also reduced the rejection of registered users from 67.5% to 25%, while no wrong person was accepted.",
+      githubUrl: "https://github.com/AndikaFebriyansyah/Undergraduate-Thesis",
     },
   },
+
   {
     id: "attendance-pushansiber",
     status: "INTERNSHIP",
     statusColor: "#ffd310",
     year: "2025",
     org: "PUSHANSIBER",
-    title: ["Implementation an attendance system using fingerprint biometrics"],
-    // TODO: summary lama di index.html menyebut PS3 controller (salin-tempel), ganti sesuai proyek.
-    summary: "IoT attendance system with fingerprint verification, logged to Google Workspace.",
-    banner: asset("images/projects/presensi/presensi-bg.webp"),
+    title: ["IoT-Based Fingerprint Attendance System with Real-Time Monitoring"],
+    summary:
+      "Developed an IoT-based attendance system that features fingerprint verification and Google Workspace integration.",
+    banner: asset("images/projects/attendance/attendance-bg.webp"),
+    gallery: {
+      aspect: "1 / 1",
+      back: {
+        src: asset("images/projects/attendance/attendance-presentation.webp"),
+        top: "-5%",
+        left: "-5%",
+        width: "75%",
+        ratio: "275 / 250",
+        z: 1,
+      },
+      front: {
+        src: asset("images/projects/attendance/attendance-design.webp"),
+        top: "58%",
+        left: "45%",
+        width: "60%",
+        ratio: "350 / 300",
+        z: 0,
+      },
+    },
     detail: {
-      title: "IoT Attendance System with Fingerprint Verification",
-      responsibilities: "Embedded Dev",
+      title: "IoT-Based Fingerprint Attendance System with Real-Time Monitoring",
+      responsibilities: "Embedded and IoT Development; Circuit Design.",
       techStack: [
         "ESP32",
-        "BTS7960",
-        "Worm Gear Motor",
+        "AS608",
+        "DS3231",
+        "OLED",
         "Wi-Fi",
         "Arduino IDE",
-        "MIT App Inventor",
+        "Google Apps Script",
+        "Google Workspace",
       ],
-      githubUrl: site.github,
+      period: "July 2025 - September 2025",
+      problem:
+        "Visitors at the Cyber Defense Center (Pushansiber) building signed a paper guestbook at the guard post. Entries could be skipped, falsified, or lost, which made identity verification and real-time monitoring difficult.",
+      approach:
+        "In a team of two, I designed the circuit schematic, developed the ESP32 firmware, and integrated the ESP32 with Google Sheets through Google Apps Script. Visitors register through a Google Form opened by QR code and enroll their fingerprint on the AS608 sensor. The device then logs check-in and check-out to the spreadsheet, with feedback from LED, a buzzer, and an OLED screen.",
+      outcome:
+        "Delivered a working prototype and demonstrated it to internship mentor. In functional testing, all 5 sample fingerprints were enrolled and recognized.",
+      githubUrl: "https://github.com/AndikaFebriyansyah/Fingerprint-Attendance-System",
     },
   },
+
   {
     id: "safe-security",
     status: "RESEARCH",
@@ -136,7 +200,7 @@ export const projects: Project[] = [
     },
     detail: {
       title: "IoT-Based Safe Security System with Fingerprint Verification",
-      responsibilities: "Circuit Design, Embedded Dev, and IoT Dev",
+      responsibilities: "Embedded and IoT Development; Circuit Design.",
       techStack: [
         "ESP32",
         "AS608",
@@ -159,6 +223,7 @@ export const projects: Project[] = [
       githubUrl: "https://github.com/AndikaFebriyansyah/Smart-Safe",
     },
   },
+
   {
     id: "algae-research",
     status: "RESEARCH",
@@ -190,7 +255,7 @@ export const projects: Project[] = [
     },
     detail: {
       title: "Aqua Algae Research",
-      responsibilities: "Embedded Dev and IoT Dev",
+      responsibilities: "Embedded and IoT Development.",
       techStack: [
         "ESP32",
         "MQ-2 / MQ-7 / MQ-135",
@@ -210,6 +275,7 @@ export const projects: Project[] = [
       githubUrl: "https://github.com/Firatzzz/AquaAlgaeResearch",
     },
   },
+
   {
     id: "hackacton-ut",
     status: "COMPETITION",
@@ -226,7 +292,7 @@ export const projects: Project[] = [
       back: {
         src: asset("images/projects/ut/ut-team.webp"),
 
-        top: "-2  %",
+        top: "-2%",
         left: "-5%",
         width: "85%",
         ratio: "300 / 200",
@@ -244,7 +310,7 @@ export const projects: Project[] = [
     },
     detail: {
       title: "Automatic Grader Differential Lock System",
-      responsibilities: "Embedded Dev and IoT Dev",
+      responsibilities: "Embedded and IoT Development.",
       techStack: [
         "ESP32",
         "Angle Sensor",
@@ -267,6 +333,7 @@ export const projects: Project[] = [
       githubUrl: "https://github.com/AndikaFebriyansyah/Hackathon-United-Tractors",
     },
   },
+
   {
     id: "sumo-unisma",
     status: "COMPETITION",
@@ -299,7 +366,7 @@ export const projects: Project[] = [
     },
     detail: {
       title: "Sumo Robot Indonesian Robotics Competition",
-      responsibilities: "Embedded Dev",
+      responsibilities: "Embedded Development.",
       techStack: [
         "ESP32",
         "PS3 Controller",
@@ -321,6 +388,7 @@ export const projects: Project[] = [
       githubUrl: "https://github.com/AndikaFebriyansyah/Sumo-Robot-UNISMA",
     },
   },
+
   {
     id: "sumo-prsi",
     status: "COMPETITION",
@@ -353,7 +421,7 @@ export const projects: Project[] = [
     },
     detail: {
       title: "Sumo Robot Indonesian Robotics Tournament",
-      responsibilities: "Embedded Dev and IoT Dev",
+      responsibilities: "Embedded and IoT Development.",
       techStack: [
         "ESP32",
         "BTS7960",
