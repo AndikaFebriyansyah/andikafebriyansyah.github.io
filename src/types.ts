@@ -33,7 +33,7 @@ export interface Project {
   summary: string;
   banner: string;
   /** aspect = rasio lebar / tinggi panggung galeri, mis. "4 / 5" (bawaan) atau "1 / 1" */
-  gallery?: { aspect?: string; back: ProjectImage; front: ProjectImage };
+  gallery?: { aspect?: string; back: ProjectImage; front?: ProjectImage };
   detail: {
     title: string;
     responsibilities: string;
