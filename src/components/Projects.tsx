@@ -19,9 +19,11 @@ const defaults = [
 // className dari pemanggil WAJIB berisi posisi dan ukuran panggung
 function Gallery({
   gallery,
+  title,
   className = "",
 }: {
   gallery: NonNullable<Project["gallery"]>;
+  title: string;
   className?: string;
 }) {
   const images = [gallery.back, gallery.front].filter((image): image is ProjectImage =>
@@ -46,6 +48,7 @@ function Gallery({
             zIndex: image.z ?? i,
           }}
           src={image.src}
+          alt={`${title}, photo ${i + 1}`}
           width={800}
           height={890}
           loading="lazy"
@@ -160,6 +163,7 @@ function ProjectModal({ project, open, onClose }: Props) {
 
             {project.gallery && (
               <Gallery
+                title={project.detail.title}
                 gallery={project.gallery}
                 className="absolute top-1/2 right-8 h-[88%] -translate-y-1/2"
               />
@@ -275,6 +279,7 @@ function ProjectCard({ project }: { project: Project }) {
       {project.gallery && (
         <div className="relative">
           <Gallery
+            title={project.detail.title}
             gallery={project.gallery}
             className="absolute inset-x-0 top-1/2 w-full -translate-y-1/2"
           />
