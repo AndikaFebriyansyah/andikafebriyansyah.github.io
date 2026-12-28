@@ -10,8 +10,8 @@ export const certifications: Certification[] = [
     title: "Microprocessor-based Systems Practicum Assistant (UPNVJ)",
     label: "Microprocessor-based Systems Practicum Assistant (UPNVJ)",
     image: "images/certifications/certification-aslab.webp",
-    width: 1400,
-    height: 990,
+    width: 800,
+    height: 565,
     kind: "certificate",
   },
   {
@@ -33,15 +33,13 @@ export const certifications: Certification[] = [
     award: true,
   },
   {
-    title: "Solar Panel Installation Training (BBPVP Bekasi)",
-    label: "Solar Panel Installation Training (BBPVP Bekasi)",
-    image: "images/certifications/certification-plts.webp",
+    title: "Internship (Ministry of Defense of the Republic of Indonesia)",
+    label: "Internship (Ministry of Defense of the Republic of Indonesia)",
+    image: "images/certifications/certification-kemhan.webp",
     width: 1240,
     height: 1754,
     kind: "certificate",
   },
-
-  // Lencana Credly: simpan gambar lencana sebagai WebP di folder yang sama, lalu hapus tanda "//".
   {
     title: "Computer Hardware Basics (Cisco)",
     image: "images/certifications/computer-hardware-basics.webp",

@@ -286,7 +286,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
 
-      <ProjectModal project={project} open={open} onClose={() => setOpen(false)} />
+      {open && <ProjectModal project={project} open={open} onClose={() => setOpen(false)} />}
     </Reveal>
   );
 }
