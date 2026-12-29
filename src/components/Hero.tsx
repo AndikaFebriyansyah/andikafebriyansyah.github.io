@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { site } from "../data/links";
-import { focusWords, profile } from "../data/profile";
+import { focusWords, hero } from "../data/hero";
 import { useWordLoop } from "../hooks/useAnimation";
 import { asset } from "../lib/utils";
 
@@ -28,7 +28,7 @@ const panel = {
     "focus-visible:-translate-y-[calc(50%+2px)] focus-visible:bg-accent focus-visible:text-[#12203a]",
 };
 
-export default function Profile() {
+export default function Hero() {
   const focusRef = useRef<HTMLParagraphElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
 
@@ -36,7 +36,7 @@ export default function Profile() {
 
   return (
     <section
-      id="profile"
+      id="hero"
       className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
     >
       {/* Panggung 16:9 yang muat penuh di tinggi layar */}
@@ -46,15 +46,15 @@ export default function Profile() {
           src={asset("images/hero/hero-photo.webp")}
           width={1920}
           height={1080}
-          alt={profile.photoAlt}
+          alt={hero.photoAlt}
           fetchPriority="high"
         />
 
-        <h1 className={`${panel.base} ${panel.name}`}>{profile.name}</h1>
+        <h1 className={`${panel.base} ${panel.name}`}>{hero.name}</h1>
 
         <h2>
-          <span className={`${panel.base} ${panel.degreeLeft}`}>{profile.degreeLeft}</span>
-          <span className={`${panel.base} ${panel.degreeRight}`}>{profile.degreeRight}</span>
+          <span className={`${panel.base} ${panel.degreeLeft}`}>{hero.degreeLeft}</span>
+          <span className={`${panel.base} ${panel.degreeRight}`}>{hero.degreeRight}</span>
         </h2>
 
         <p ref={focusRef} data-word={focusWords[0].key} className={`${panel.base} ${panel.focus}`}>
@@ -67,7 +67,7 @@ export default function Profile() {
           />
         </p>
 
-        <p className={`${panel.base} ${panel.gpa}`}>{profile.gpa}</p>
+        <p className={`${panel.base} ${panel.gpa}`}>{hero.gpa}</p>
 
         <a
           href={site.cv}

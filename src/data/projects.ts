@@ -99,7 +99,7 @@ export const projects: Project[] = [
         "AS608",
         "Arduino IDE",
         "Next.js",
-        "Flask",
+        "REST API",
         "SQLite",
         "VS Code",
         "Cirkit Designer",

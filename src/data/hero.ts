@@ -1,6 +1,6 @@
 import type { FocusWord } from "../types";
 
-export const profile = {
+export const hero = {
   name: "Andika Febriyansyah",
   degreeLeft: "S1-Teknik",
   degreeRight: "Elektro",

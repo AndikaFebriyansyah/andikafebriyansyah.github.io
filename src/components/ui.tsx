@@ -33,7 +33,7 @@ function SectionHeading({ text }: { text: string }) {
   return (
     <h2
       ref={ref}
-      className="mb-3 text-[clamp(2.5rem,8vw,4rem)] leading-none font-extrabold tracking-[-0.02em] text-accent uppercase"
+      className="mb-3 text-[clamp(2.5rem,8vw,5rem)] leading-none font-extrabold tracking-[-0.02em] text-accent uppercase"
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
