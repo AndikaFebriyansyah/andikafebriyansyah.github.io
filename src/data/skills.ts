@@ -13,7 +13,6 @@ import {
   siGooglecolab,
   siJavascript,
   siKaggle,
-  siKeras,
   siLabview,
   siMqtt,
   siNextdotjs,
@@ -29,7 +28,6 @@ import {
   siStmicroelectronics,
   siTailwindcss,
   siTelegram,
-  siTensorflow,
   siVite,
   type SimpleIcon,
 } from "simple-icons";
@@ -77,9 +75,6 @@ const shapes = {
   sliders: "M21 4h-7 M10 4H3 M21 12h-9 M8 12H3 M21 20h-5 M12 20H3 M14 2v4 M8 10v4 M16 18v4",
   fuzzy: "M3 19l5-13 5 13 M10 19l5-13 5 13",
   waveform: "M2 12h3l2-6 3 12 3-9 2 3h7",
-  sigma:
-    "M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2",
-  blocks: "M3 4h7v6H3z M14 14h7v6h-7z M10 7h4a2 2 0 0 1 2 2v5",
   plc: "M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M7 9h2 M7 13h2 M12 9h5 M12 13h5",
   ladder: "M7 3v18 M17 3v18 M7 8h10 M7 13h10 M7 18h10",
   squarecode:
@@ -93,7 +88,7 @@ const shapes = {
     "M16 16h6v6h-6z M2 16h6v6H2z M9 2h6v6H9z M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3 M12 12V8",
   swap: "M8 3 4 7l4 4 M4 7h16 M16 21l4-4-4-4 M20 17H4",
   code: "M16 18l6-6-6-6 M8 6l-6 6 6 6",
-  cpu: "M12 20v2 M12 2v2 M17 20v2 M17 2v2 M2 12h2 M2 17h2 M2 7h2 M20 12h2 M20 17h2 M20 7h2 M7 20v2 M7 2v2 M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M8 8h8v8H8z",
+  cirkit: "M4 4h16v16H4z M8 8h.01 M16 16h.01 M16 8h.01 M8 8v5l3 3h5 M16 8h-4",
   zap: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
   play: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M10 8l6 4-6 4z",
   palette:
@@ -110,7 +105,7 @@ export const skillCategories: SkillCategory[] = [
     id: "embedded",
     label: "Embedded & IoT",
     description:
-      "I build microcontroller-based devices that sense, control, and send data to the cloud, from firmware to real-time monitoring.",
+      "Developing microcontroller-based IoT systems that sense, control, and stream data to the cloud, from firmware to real-time monitoring.",
     items: [
       // papan, protokol, platform, antarmuka, lalu alat pemrograman
       brand(siEspressif, "ESP32"),
@@ -129,32 +124,26 @@ export const skillCategories: SkillCategory[] = [
     id: "control",
     label: "Control & Automation",
     description:
-      "I design, simulate, and tune control systems, then implement them on industrial and embedded hardware.",
+      "Modeling, simulating, and tuning control systems for deployment on industrial and embedded hardware.",
     items: [
-      // algoritma, perangkat lunak rekayasa, lalu pemrograman dan simulasi industri
-      line("PID Tuning", shapes.sliders, "#a78bfa"),
       line("Fuzzy Logic (Mamdani)", shapes.fuzzy, "#f472b6"),
-      line("Kalman Filter", shapes.waveform, "#34d399"),
-      line("MATLAB", shapes.sigma, "#e16737"),
-      line("Simulink", shapes.blocks, "#3b82f6"),
-      brand(siLabview),
+      line("PID Tuning", shapes.sliders, "#a78bfa"),
       line("PLC", shapes.plc, "#facc15"),
       line("Ladder Logic", shapes.ladder, "#f59e0b"),
       line("CODESYS", shapes.squarecode, "#fb923c"),
+      brand(siLabview),
       line("Factory I/O", shapes.factory, "#22d3ee"),
     ],
   },
   {
     id: "web",
     label: "Website",
-    description:
-      "I build responsive web interfaces and the APIs behind them, including this portfolio.",
+    description: "Developing responsive web interfaces and backend APIs, including this portfolio.",
     items: [
-      // frontend, backend, database, lalu deployment
       brand(siReact),
+      brand(siTailwindcss),
       brand(siNextdotjs),
       brand(siVite),
-      brand(siTailwindcss),
       brand(siFastapi),
       brand(siFlask),
       line("REST API", shapes.braces, "#34d399"),
@@ -166,21 +155,18 @@ export const skillCategories: SkillCategory[] = [
     id: "ai",
     label: "AI & Data",
     description:
-      "I apply machine learning and computer vision to real problems, from fingerprint recognition with Siamese networks to data analysis and visualization.",
+      "Applying machine learning and computer vision to real problems, from fingerprint recognition with Siamese networks to data analysis and visualization.",
     items: [
-      // framework, visi, teknik, data, lalu tempat menjalankan
-      brand(siTensorflow),
-      brand(siKeras),
       brand(siPytorch),
       brand(siScikitlearn),
-      brand(siOpencv),
       line("Computer Vision", shapes.eye, "#22d3ee"),
       line("Siamese Neural Network", shapes.network, "#c084fc"),
       line("Transfer Learning", shapes.swap, "#fb7185"),
+      line("Data Visualization", shapes.chart, "#38bdf8"),
+      brand(siOpencv),
       brand(siPandas),
       brand(siNumpy),
       line("Matplotlib", shapes.bars, "#3b8bc4"),
-      line("Data Visualization", shapes.chart, "#38bdf8"),
       brand(siGooglecolab),
       brand(siKaggle),
     ],
@@ -189,14 +175,13 @@ export const skillCategories: SkillCategory[] = [
     id: "electronics",
     label: "Electronics & CAD",
     description:
-      "I design and simulate circuits and mechanical parts before building them, from schematics and PCBs to 3D models.",
+      "Designing and simulating circuits and mechanical parts before prototyping, from schematic to 3D models.",
     items: [
-      // skema dan PCB, simulator, lalu CAD
       brand(siEagle),
       brand(siEasyeda),
-      line("Fritzing", shapes.zap, "#f87171"),
       brand(siProteus),
-      line("Cirkit Designer", shapes.cpu, "#22c55e"),
+      line("Fritzing", shapes.zap, "#f87171"),
+      line("Cirkit Designer", shapes.cirkit, "#22c55e"),
       line("Wokwi", shapes.play, "#14b8a6"),
       brand(siAutodesk, "Fusion 360"),
       brand(siAutocad, "AutoCAD"),
@@ -206,9 +191,8 @@ export const skillCategories: SkillCategory[] = [
     id: "tools",
     label: "Tools & Productivity",
     description:
-      "The everyday tools I use to write code, design interfaces and diagrams, and document my work.",
+      "Everyday tools used for writing code, designing interfaces and diagrams, and documenting technical work.",
     items: [
-      // editor, desain visual dan diagram, lalu perkantoran
       line("VS Code", shapes.code, "#007acc"),
       brand(siFigma),
       line("Canva", shapes.palette, "#00c4cc"),

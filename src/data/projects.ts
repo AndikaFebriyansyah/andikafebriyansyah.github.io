@@ -316,6 +316,8 @@ export const projects: Project[] = [
         "Angle Sensor",
         "LCD I2C",
         "MicroSD",
+        "Relay",
+        "Solenoid",
         "Wi-Fi",
         "WebSocket",
         "Arduino IDE",

@@ -1,3 +1,4 @@
+import { asset } from "../lib/utils";
 import type { FocusWord } from "../types";
 
 export const hero = {
@@ -5,7 +6,8 @@ export const hero = {
   degreeLeft: "S1-Teknik",
   degreeRight: "Elektro",
   gpa: "GPA: 3.76 / 4.00 (Cum Laude)",
-  photoAlt: "Foto Andika Febriyansyah",
+  background: asset("images/hero/hero-bg.webp"),
+  photo: asset("images/hero/hero-photo.webp"),
 } as const;
 
 export const focusWords: FocusWord[] = [

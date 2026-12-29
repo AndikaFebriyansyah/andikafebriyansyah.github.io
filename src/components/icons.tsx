@@ -151,6 +151,12 @@ const extras: Skill[] = [
     icon: "M12 20h.01 M2 8.82a15 15 0 0 1 20 0 M5 12.859a10 10 0 0 1 14 0 M8.5 16.429a5 5 0 0 1 7 0",
   },
   {
+    name: "BTS7960",
+    style: "line",
+    color: "#dc2626",
+    icon: "M5 3v18 M19 3v18 M5 12h4 M15 12h4 M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 6h4 M3 18h4 M17 6h4 M17 18h4",
+  },
+  {
     name: "PS3 Controller",
     style: "line",
     color: "#2563eb",
@@ -270,6 +276,12 @@ const extras: Skill[] = [
   },
   {
     name: "Solenoid Valve",
+    style: "line",
+    color: "#7c3aed",
+    icon: "M8 3h8v6H8z M12 9v4 M3 13l9 4-9 4z M21 13l-9 4 9 4z",
+  },
+  {
+    name: "Solenoid",
     style: "line",
     color: "#7c3aed",
     icon: "M8 3h8v6H8z M12 9v4 M3 13l9 4-9 4z M21 13l-9 4 9 4z",

@@ -2,7 +2,6 @@ import { useRef } from "react";
 import { site } from "../data/links";
 import { focusWords, hero } from "../data/hero";
 import { useWordLoop } from "../hooks/useAnimation";
-import { asset } from "../lib/utils";
 
 /* ===== PANEL: ukuran (cqw = persen lebar panggung), posisi (persen panggung), dan warna =====
    Ubah angka di sini. Setiap class harus tetap tertulis utuh. */
@@ -37,16 +36,16 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
+      style={{ backgroundImage: `url("${hero.background}")` }}
+      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
     >
       {/* Panggung 16:9 yang muat penuh di tinggi layar */}
       <div className="@container relative aspect-video w-[min(100%,calc(100vh*16/9))]">
         <img
           className="absolute inset-0 z-1 size-full origin-bottom scale-75 animate-intro-fade object-contain"
-          src={asset("images/hero/hero-photo.webp")}
+          src={hero.photo}
           width={1920}
           height={1080}
-          alt={hero.photoAlt}
           fetchPriority="high"
         />
 

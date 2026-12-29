@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { asset } from "../lib/utils";
+import { about } from "../data/about";
 import { Reveal, SectionHeading } from "./ui";
 
 export default function About() {
@@ -25,23 +25,15 @@ export default function About() {
           className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] rounded-[14px] border border-white/20 bg-surface font-body font-bold text-white transition-[opacity,border-color] hover:border-[#004aad]"
         >
           <div className="p-8">
-            <SectionHeading text="About Me" size="text-5xl" />
+            <SectionHeading text={about.title} size="text-5xl" />
             <div
               aria-hidden="true"
               className="mb-4 h-0.5 rounded-full bg-linear-to-r from-accent to-transparent"
             />
             <div className="mt-5 space-y-3 text-justify font-[Inter,sans-serif] text-lg leading-relaxed font-normal">
-              <p>
-                Electrical Engineering graduate from UPN “Veteran” Jakarta, with hands-on experience
-                in Embedded Systems, IoT, Machine Learning, and Web Development.
-              </p>
-              <p>
-                I work with C++, Python, and JavaScript, using Arduino IDE for firmware development,
-                PyTorch and scikit-learn for machine learning, as well as FastAPI, React, and
-                Next.js for web development. I also design circuits in Cirkit Designer or EasyEda
-                and 3D casings in Fusion 360. I have mentored 90+ students at the Microprocessor
-                Laboratory, and I like learning new things and turning ideas into systems that work.
-              </p>
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
 
@@ -49,7 +41,7 @@ export default function About() {
             <div className="w-44 overflow-hidden rounded-lg">
               <img
                 className="block aspect-18/25 w-full object-cover transition-transform duration-300 hover:scale-110"
-                src={asset("images/about/about-photo.webp")}
+                src={about.photo.src}
                 width={360}
                 height={500}
                 alt="Formal portrait of Andika Febriyansyah"
@@ -57,11 +49,13 @@ export default function About() {
               />
             </div>
 
-            <p className="mt-6 text-xl font-extrabold tracking-wide text-accent uppercase">Motto</p>
+            <p className="mt-6 text-xl font-extrabold tracking-wide text-accent uppercase">
+              {about.motto.label}
+            </p>
 
             <div className="flex items-center justify-center gap-3">
               <blockquote className="max-w-90 text-lg leading-snug font-extrabold">
-                “I Fight For A Brighter Tomorrow”
+                “{about.motto.text}”
               </blockquote>
               <button
                 type="button"
@@ -87,7 +81,7 @@ export default function About() {
 
             <audio
               ref={audioRef}
-              src={asset("audio/Motto.mp3")}
+              src={about.motto.audio}
               preload="none"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
