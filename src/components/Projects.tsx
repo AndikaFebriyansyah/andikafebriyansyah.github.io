@@ -260,7 +260,7 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </h3>
 
-          <p className="mb-8 max-w-160 transform-[translateY(-60px)] py-4 text-justify font-body text-[1.3rem] leading-[1.4] hyphens-auto text-white">
+          <p className="mb-8 max-w-160 transform-[translateY(-60px)] py-4 text-justify text-[1.3rem] leading-[1.4] hyphens-auto text-white">
             {project.summary}
           </p>
 

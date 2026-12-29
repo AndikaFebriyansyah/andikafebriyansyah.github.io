@@ -27,13 +27,19 @@ export function Reveal({ as: Tag = "div", className = "", style, children }: Rev
 
 /* ----- Section: pembungkus semua section (jarak, lebar, judul yang diketik) ----- */
 
-function SectionHeading({ text }: { text: string }) {
+export function SectionHeading({
+  text,
+  size = "text-[clamp(2.5rem,8vw,5rem)]",
+}: {
+  text: string;
+  size?: string;
+}) {
   const { ref, shown } = useTypewriter<HTMLHeadingElement>(text);
 
   return (
     <h2
       ref={ref}
-      className="mb-3 text-[clamp(2.5rem,8vw,5rem)] leading-none font-extrabold tracking-[-0.02em] text-accent uppercase"
+      className={`mb-3 ${size} leading-none font-extrabold tracking-[-0.02em] text-accent uppercase`}
     >
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">{shown}</span>
@@ -68,7 +74,7 @@ export function GroupHeading({ children }: { children: ReactNode }) {
   return (
     <Reveal
       as="h3"
-      className="mt-16 mb-4 text-center text-3xl font-bold text-link first-of-type:mt-8 md:text-4xl"
+      className="mt-16 mb-4 bg-linear-180 from-[#5de0e6] to-[#004aad] bg-clip-text text-center text-3xl font-bold text-transparent first-of-type:mt-8 md:text-4xl"
     >
       {children}
     </Reveal>
