@@ -8,7 +8,7 @@ export const experience: TimelineEntry[] = [
     role: "Informatics Division Staff",
     org: "KSM Mekatronik UPN Veteran Jakarta",
     image: {
-      src: asset("images/experience/ksm-mekatronik.webp"),
+      src: asset("images/experience/logo-mekatronik.webp"),
       alt: "Logo KSM Mekatronik UPN Veteran Jakarta",
     },
     badges: ["Organization", "Student"],
@@ -81,7 +81,7 @@ export const experience: TimelineEntry[] = [
     role: "Research and Development Division Staff",
     org: "KSM Mekatronik UPN Veteran Jakarta",
     image: {
-      src: asset("images/experience/ksm-mekatronik.webp"),
+      src: asset("images/experience/logo-mekatronik.webp"),
       alt: "Logo KSM Mekatronik UPN Veteran Jakarta",
     },
     badges: ["Organization", "Student"],

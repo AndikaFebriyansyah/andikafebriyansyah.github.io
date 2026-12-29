@@ -1,8 +1,7 @@
 import { useRef } from "react";
 import { site } from "../data/links";
-import { focusWords, profile } from "../data/profile";
+import { focusWords, hero } from "../data/hero";
 import { useWordLoop } from "../hooks/useAnimation";
-import { asset } from "../lib/utils";
 
 /* ===== PANEL: ukuran (cqw = persen lebar panggung), posisi (persen panggung), dan warna =====
    Ubah angka di sini. Setiap class harus tetap tertulis utuh. */
@@ -28,7 +27,7 @@ const panel = {
     "focus-visible:-translate-y-[calc(50%+2px)] focus-visible:bg-accent focus-visible:text-[#12203a]",
 };
 
-export default function Profile() {
+export default function Hero() {
   const focusRef = useRef<HTMLParagraphElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
 
@@ -36,25 +35,25 @@ export default function Profile() {
 
   return (
     <section
-      id="profile"
-      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-[url('/images/hero/hero-bg.webp')] bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
+      id="hero"
+      style={{ backgroundImage: `url("${hero.background}")` }}
+      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
     >
       {/* Panggung 16:9 yang muat penuh di tinggi layar */}
       <div className="@container relative aspect-video w-[min(100%,calc(100vh*16/9))]">
         <img
           className="absolute inset-0 z-1 size-full origin-bottom scale-75 animate-intro-fade object-contain"
-          src={asset("images/hero/hero-photo.webp")}
+          src={hero.photo}
           width={1920}
           height={1080}
-          alt={profile.photoAlt}
           fetchPriority="high"
         />
 
-        <h1 className={`${panel.base} ${panel.name}`}>{profile.name}</h1>
+        <h1 className={`${panel.base} ${panel.name}`}>{hero.name}</h1>
 
         <h2>
-          <span className={`${panel.base} ${panel.degreeLeft}`}>{profile.degreeLeft}</span>
-          <span className={`${panel.base} ${panel.degreeRight}`}>{profile.degreeRight}</span>
+          <span className={`${panel.base} ${panel.degreeLeft}`}>{hero.degreeLeft}</span>
+          <span className={`${panel.base} ${panel.degreeRight}`}>{hero.degreeRight}</span>
         </h2>
 
         <p ref={focusRef} data-word={focusWords[0].key} className={`${panel.base} ${panel.focus}`}>
@@ -67,7 +66,7 @@ export default function Profile() {
           />
         </p>
 
-        <p className={`${panel.base} ${panel.gpa}`}>{profile.gpa}</p>
+        <p className={`${panel.base} ${panel.gpa}`}>{hero.gpa}</p>
 
         <a
           href={site.cv}

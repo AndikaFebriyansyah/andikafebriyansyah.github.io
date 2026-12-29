@@ -1,5 +1,6 @@
+import About from "./components/About";
 import Nav from "./components/Nav";
-import Profile from "./components/Profile";
+import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Skills from "./components/Skills";
@@ -12,7 +13,8 @@ export default function App() {
     <>
       <Nav />
       <main>
-        <Profile />
+        <Hero />
+        <About />
         <Projects />
         <Experience />
         <Skills />

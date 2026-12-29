@@ -29,14 +29,14 @@ export default function Nav() {
       >
         <span
           aria-hidden="true"
-          className="size-4 flex-none animate-status-blink rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]"
+          className="size-3.5 flex-none animate-status-blink rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]"
         />
         <span>Open To Work</span>
       </a>
 
       <nav
         aria-label="Navigasi utama"
-        className="flex items-center gap-8 rounded-[15px] border border-[rgba(83,83,83,0.72)] bg-nav px-9 py-4 backdrop-blur-md"
+        className="flex items-center gap-7 rounded-[13px] border border-[rgba(83,83,83,0.72)] bg-nav px-9 py-4 backdrop-blur-md"
       >
         {navLinks.map(({ href, label }) => {
           const isActive = active === href.slice(1);
@@ -44,7 +44,7 @@ export default function Nav() {
             <a
               key={href}
               href={href}
-              className={`relative text-[13px] leading-none font-semibold after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-accent after:transition-[width] after:duration-300 hover:after:w-full ${isActive ? "after:w-full" : "after:w-0"}`}
+              className={`relative text-[12.5px] leading-none font-semibold after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:bg-accent after:transition-[width] after:duration-300 hover:after:w-full ${isActive ? "after:w-full" : "after:w-0"}`}
             >
               {label}
             </a>

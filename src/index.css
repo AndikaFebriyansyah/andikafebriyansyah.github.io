@@ -162,12 +162,12 @@
     --blink-min: 0.5;
 
     /* Jadwal animasi pembuka Profile */
-    --intro-duration: 0.6s;
+    --intro-duration: 1.2s;
     --intro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     --delay-degree: 0s; /* 1. S1-Teknik dari kiri, Elektro dari kanan */
-    --delay-name-photo: 0.2s; /* 2. nama dan foto fade in */
-    --delay-meta: 0.5s; /* 3. kata fokus dan GPA menyapu */
-    --delay-cv: 0.8s; /* 4. View CV fade in */
+    --delay-name-photo: 0.4s; /* 2. nama dan foto fade in */
+    --delay-meta: 0.8s; /* 3. kata fokus dan GPA menyapu */
+    --delay-cv: 1.2s; /* 4. View CV fade in */
   }
   html {
     background: var(--color-bg);
