@@ -71,7 +71,7 @@ export default function Nav() {
           />
           <span>
             <span className="max-md:block max-md:text-2xl max-md:text-accent">Open To Work</span>
-            <span className="mt-2 hidden text-sm font-normal max-md:block">{site.title}</span>
+            <span className="mt-1 hidden text-lg font-normal max-md:block">{site.title}</span>
           </span>
         </a>
 

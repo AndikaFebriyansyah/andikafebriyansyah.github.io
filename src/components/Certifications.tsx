@@ -56,7 +56,7 @@ function CertificationImage({
       width={cert.width}
       height={cert.height}
       loading="lazy"
-      className={isBadge ? "h-36 w-auto xl:h-44" : "h-auto w-full"}
+      className={isBadge ? "h-36 w-auto max-md:h-28 xl:h-44" : "h-auto w-full"}
     />
   );
   const label = <HoverLabel text={cert.label ?? cert.title} className={tone.label} />;
@@ -96,13 +96,13 @@ function CertificateModal({ cert, onClose }: { cert: Certification | null; onClo
               alt={cert.title}
               width={cert.width}
               height={cert.height}
-              className="mx-auto block h-auto max-h-[80vh] w-auto max-w-[calc(100vw-7rem)] rounded-md"
+              className="mt-16 mb-4 bg-linear-180 from-[#5de0e6] to-[#004aad] bg-clip-text text-center text-3xl font-bold text-transparent first-of-type:mt-8 max-md:text-xl md:text-4xl"
             />
             <button
               type="button"
               onClick={close}
               aria-label="Close"
-              className="absolute top-0 left-full ml-3 grid size-10 cursor-pointer place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/25 transition-colors duration-200 hover:bg-[#12203a] focus-visible:bg-[#12203a] active:bg-[#12203a] in-data-closing:bg-[#12203a]"
+              className="absolute top-0 left-full ml-3 grid size-10 cursor-pointer place-items-center rounded-full bg-black/60 text-white ring-1 ring-white/25 transition-colors duration-200 hover:bg-[#12203a] focus-visible:bg-[#12203a] active:bg-[#12203a] in-data-closing:bg-[#12203a] max-md:top-auto max-md:right-0 max-md:bottom-full max-md:left-auto max-md:mb-3 max-md:ml-0"
             >
               <CloseIcon />
             </button>
@@ -122,8 +122,8 @@ export default function Certifications() {
     <Section id="certifications" title="Certifications">
       <GroupHeading>List my Awards and Certifications</GroupHeading>
 
-      <div className="mt-10 grid grid-cols-4 items-stretch gap-6">
-        <Reveal className="col-span-3 grid grid-cols-3 content-between gap-x-6 gap-y-10">
+      <div className="mt-10 grid items-stretch gap-6 max-md:gap-3 md:grid-cols-4">
+        <Reveal className="grid content-between gap-x-6 gap-y-10 max-md:grid-cols-2 max-md:items-center max-md:gap-3 md:col-span-3 md:grid-cols-3 max-md:[&>*:nth-child(1)]:order-3 max-md:[&>*:nth-child(2)]:order-1 max-md:[&>*:nth-child(3)]:order-2 max-md:[&>*:nth-child(4)]:order-4 max-md:[&>*:nth-child(5)]:order-5 max-md:[&>*:nth-child(6)]:order-6">
           {wide.slice(0, 3).map((cert) => (
             <CertificationImage key={cert.title} cert={cert} onOpen={setSelected} />
           ))}
@@ -139,7 +139,7 @@ export default function Certifications() {
 
         {/* Kolom 4: sertifikat portrait, membentang di dua baris */}
         {tall.length > 0 && (
-          <Reveal className="flex flex-col gap-6">
+          <Reveal className="flex flex-col gap-6 max-md:mx-auto max-md:w-3/5">
             {tall.map((cert) => (
               <CertificationImage key={cert.title} cert={cert} onOpen={setSelected} />
             ))}

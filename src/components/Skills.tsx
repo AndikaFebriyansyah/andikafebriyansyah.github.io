@@ -148,7 +148,7 @@ function LanguageSlider() {
           return (
             <li
               key={language.name}
-              className="flex w-1/3 flex-none items-center justify-center px-4 max-md:w-1/2 max-md:px-3"
+              className="flex w-1/3 flex-none items-center justify-center px-4 max-md:w-1/2 max-md:px-5"
             >
               {language.icon ? (
                 // Logo persegi bergaya stiker: tepi putih membulat, latar hitam, lalu bentuk berwarna
@@ -156,7 +156,7 @@ function LanguageSlider() {
                   viewBox="-2 -2 28 28"
                   role="img"
                   aria-label={language.name}
-                  className={`h-32 w-auto max-md:h-28 ${floatClass}`}
+                  className={`h-32 w-auto max-md:h-26 ${floatClass}`}
                   style={floatStyle}
                 >
                   <rect x={-1.6} y={-1.6} width={27.2} height={27.2} rx={3.2} fill="#fff" />

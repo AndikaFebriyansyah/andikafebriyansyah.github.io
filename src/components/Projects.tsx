@@ -227,7 +227,7 @@ function ProjectCard({ project }: { project: Project }) {
     <Reveal
       as="article"
       style={style}
-      className="relative isolate grid min-h-[clamp(34rem,90vh,48rem)] grid-cols-2 gap-14 overflow-hidden rounded-xl border border-line bg-[#252525] p-16 after:absolute after:inset-0 after:-z-2 after:bg-[linear-gradient(90deg,rgba(6,16,40,0.8)_0%,rgba(6,16,40,0.45)_55%,rgba(6,16,40,0.2)_100%)] max-md:min-h-[34rem] max-md:grid-cols-1 max-md:p-6 max-md:after:bg-[linear-gradient(rgba(6,16,40,0.65),rgba(6,16,40,0.65))]"
+      className="relative isolate grid min-h-[clamp(34rem,90vh,48rem)] grid-cols-2 gap-14 overflow-hidden rounded-xl border border-line bg-[#252525] p-16 after:absolute after:inset-0 after:-z-2 after:bg-[linear-gradient(90deg,rgba(6,16,40,0.8)_0%,rgba(6,16,40,0.45)_55%,rgba(6,16,40,0.2)_100%)] max-md:min-h-136 max-md:grid-cols-1 max-md:p-6 max-md:after:bg-[linear-gradient(rgba(6,16,40,0.65),rgba(6,16,40,0.65))]"
     >
       <img
         className="absolute inset-0 -z-3 size-full object-cover"

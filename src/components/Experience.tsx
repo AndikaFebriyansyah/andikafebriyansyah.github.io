@@ -101,7 +101,7 @@ function TimelineItem({ entry, index }: Props) {
                 {entry.badges.map((badge, i) => (
                   <li
                     key={badge}
-                    className={`flex origin-left cursor-default items-center gap-1.5 rounded-full border border-(--badge-color,var(--item-color)) bg-[color-mix(in_srgb,var(--badge-color,var(--item-color))_16%,transparent)] px-3 py-[0.2rem] text-[0.8rem] font-semibold text-(--badge-color,var(--item-color)) transition-transform duration-200 hover:scale-110 ${badgeTone[badge] ?? ""}`}
+                    className={`flex origin-left cursor-default items-center gap-1.5 rounded-full border border-(--badge-color,var(--item-color)) bg-[color-mix(in_srgb,var(--badge-color,var(--item-color))_16%,transparent)] px-3 py-[0.2rem] text-[0.8rem] font-semibold text-(--badge-color,var(--item-color)) transition-transform duration-200 hover:scale-110 max-md:gap-1 max-md:px-2 max-md:text-[0.68rem] ${badgeTone[badge] ?? ""}`}
                   >
                     <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
                     {i === 0 && (

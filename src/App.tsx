@@ -10,7 +10,7 @@ import { Footer } from "./components/ui";
 
 export default function App() {
   return (
-    <>
+    <div className="overflow-x-clip">
       <Nav />
       <main>
         <Hero />
@@ -22,6 +22,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
