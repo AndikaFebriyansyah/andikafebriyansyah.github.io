@@ -96,7 +96,9 @@ function CertificateModal({ cert, onClose }: { cert: Certification | null; onClo
               alt={cert.title}
               width={cert.width}
               height={cert.height}
-              className="mt-16 mb-4 bg-linear-180 from-[#5de0e6] to-[#004aad] bg-clip-text text-center text-3xl font-bold text-transparent first-of-type:mt-8 max-md:text-xl md:text-4xl"
+              className={`mx-auto block h-auto max-h-[80vh] w-auto max-w-[calc(100vw-7rem)] rounded-md max-md:max-w-[calc(100vw-1rem)] ${
+                isPortrait(cert) ? "lg:max-h-[85vh]" : ""
+              }`}
             />
             <button
               type="button"
@@ -139,7 +141,7 @@ export default function Certifications() {
 
         {/* Kolom 4: sertifikat portrait, membentang di dua baris */}
         {tall.length > 0 && (
-          <Reveal className="flex flex-col gap-6 max-md:mx-auto max-md:w-3/5">
+          <Reveal className="flex flex-col gap-6 max-md:mx-auto max-md:w-3/5 md:justify-center">
             {tall.map((cert) => (
               <CertificationImage key={cert.title} cert={cert} onOpen={setSelected} />
             ))}

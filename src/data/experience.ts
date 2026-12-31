@@ -101,7 +101,7 @@ export const experience: Experience[] = [
     achievements: [
       "Led a team in IoT-based safe security system research project",
       "Developed firmware logic and IoT telemetry for a research project.",
-      "GPA 3.76 / 4.00 (Cum Laude)",
+      "GPA: 3.76 / 4.00 (Cum Laude)",
     ],
     link: {
       href: "https://www.upnvj.ac.id/",
