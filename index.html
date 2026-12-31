@@ -3,6 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      // HP dalam mode "Desktop site": lebar 980px dan langsung diperkecil agar muat di layar
+      const isPhone = navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 600;
+      const isMobileAgent = /Android|iPhone|Mobi/i.test(navigator.userAgent);
+      if (isPhone && !isMobileAgent) {
+        const viewport = document.querySelector('meta[name="viewport"]');
+        const scale = screen.width / 980;
+        // Kunci skala agar browser tidak memakai zoom lama
+        viewport.content = `width=980, initial-scale=${scale}, minimum-scale=${scale}, maximum-scale=${scale}`;
+        // Lepas kunci setelah halaman tampil, supaya tetap bisa diperbesar
+        window.addEventListener("load", () => {
+          setTimeout(() => {
+            viewport.content = `width=980, minimum-scale=${scale}, maximum-scale=5`;
+          }, 500);
+        });
+      }
+    </script>
     <meta name="google" content="notranslate" />
     <title>Portfolio Andika Febriyansyah</title>
     <meta
