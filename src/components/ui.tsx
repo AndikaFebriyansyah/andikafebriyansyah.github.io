@@ -74,7 +74,7 @@ export function GroupHeading({ children }: { children: ReactNode }) {
   return (
     <Reveal
       as="h3"
-      className="mt-16 mb-4 bg-linear-180 from-[#5de0e6] to-[#004aad] bg-clip-text text-center text-3xl font-bold text-transparent first-of-type:mt-8 md:text-4xl"
+      className="mt-16 mb-4 bg-linear-180 from-[#5de0e6] to-[#004aad] bg-clip-text text-center text-3xl font-bold text-transparent first-of-type:mt-8 max-md:text-xl md:text-4xl"
     >
       {children}
     </Reveal>

@@ -22,22 +22,22 @@ export default function About() {
       <div className="mx-auto max-w-300 px-8">
         <Reveal
           as="article"
-          className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] rounded-[14px] border border-white/20 bg-surface font-body font-bold text-white transition-[opacity,border-color] hover:border-[#004aad]"
+          className="grid rounded-[14px] border border-white/20 bg-surface font-body font-bold text-white transition-[opacity,border-color] hover:border-[#004aad] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
         >
           <div className="p-8">
-            <SectionHeading text={about.title} size="text-5xl" />
+            <SectionHeading text={about.title} size="text-5xl  max-md:text-3xl" />
             <div
               aria-hidden="true"
               className="mb-4 h-0.5 rounded-full bg-linear-to-r from-accent to-transparent"
             />
-            <div className="mt-5 space-y-3 text-justify font-[Inter,sans-serif] text-lg leading-relaxed font-normal">
+            <div className="mt-5 space-y-3 text-justify font-[Inter,sans-serif] text-lg leading-relaxed font-normal max-md:text-sm">
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center border-l border-white/20 p-5 text-center">
+          <div className="flex flex-col items-center justify-center border-t border-white/20 p-5 text-center md:border-t-0 md:border-l">
             <div className="w-44 overflow-hidden rounded-lg">
               <img
                 className="block aspect-18/25 w-full object-cover transition-transform duration-300 hover:scale-110"
@@ -53,7 +53,7 @@ export default function About() {
             </p>
 
             <div className="flex items-center justify-center gap-3">
-              <blockquote className="max-w-90 text-lg leading-snug font-extrabold pointer-coarse:portrait:text-[0.9rem]">
+              <blockquote className="max-w-90 text-lg leading-snug font-extrabold max-md:text-sm pointer-coarse:portrait:text-[0.86rem]">
                 “{about.motto.text}”
               </blockquote>
               <button
