@@ -138,7 +138,7 @@ function TimelineItem({ entry, index }: Props) {
               {entry.achievements.map((text) => (
                 <li
                   key={text}
-                  className="relative mb-[0.4rem] pl-5 text-[0.95rem] leading-[1.45] before:absolute before:top-[0.55em] before:left-0 before:size-2 before:rounded-full before:bg-white/45"
+                  className="relative mb-[0.4rem] pl-5 text-justify text-[0.95rem] leading-[1.45] before:absolute before:top-[0.55em] before:left-0 before:size-2 before:rounded-full before:bg-white/45"
                 >
                   {text}
                 </li>

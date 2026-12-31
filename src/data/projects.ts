@@ -233,7 +233,7 @@ export const projects: Project[] = [
     org: "UPNVJ",
     title: ["Aqua Algae Research"],
     summary:
-      "Developing ESP32 firmware and IoT telemetry to synchronize real-time data collection in support of research on sustainable biofuels and bioplastics.",
+      "Developed ESP32 firmware and IoT telemetry to synchronize real-time data collection in support of research on sustainable biofuels and bioplastics.",
     banner: asset("images/projects/algae/algae-bg.webp"),
     gallery: {
       aspect: "1 / 1",

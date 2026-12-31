@@ -98,7 +98,11 @@ export const experience: Experience[] = [
     badges: ["Education", "Student"],
     start: "2022-08",
     end: "2026-08",
-    achievements: ["GPA 3.76 / 4.00 (Cum Laude)"],
+    achievements: [
+      "Led a team in IoT-based safe security system research project",
+      "Developed firmware logic and IoT telemetry for a research project.",
+      "GPA 3.76 / 4.00 (Cum Laude)",
+    ],
     link: {
       href: "https://www.upnvj.ac.id/",
       label: "Visit Website",
