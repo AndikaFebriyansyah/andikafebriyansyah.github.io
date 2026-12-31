@@ -1,8 +1,6 @@
 import { site } from "./links";
 import type { ContactItem } from "../types";
 
-// Urutan di sini = urutan tampil. Tiga item pertama jadi baris pertama, sisanya baris kedua.
-// Ubah teks "description" sesuai keinginan.
 export const contactItems: ContactItem[] = [
   {
     id: "email",

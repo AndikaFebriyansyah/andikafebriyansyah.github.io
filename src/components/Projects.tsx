@@ -145,7 +145,6 @@ function ProjectModal({ project, open, onClose }: Props) {
               width={1200}
               height={525}
               loading="lazy"
-              alt=""
             />
             <div
               aria-hidden="true"
@@ -221,7 +220,6 @@ function ProjectCard({ project }: { project: Project }) {
   const style = {
     "--status-color": project.statusColor,
     ...(project.orgSize && { "--org-size": project.orgSize }),
-    ...(project.labelY && { "--label-y": project.labelY }),
     ...(project.titleSize && { "--title-size": project.titleSize }),
   } as CSSProperties;
 
@@ -241,7 +239,7 @@ function ProjectCard({ project }: { project: Project }) {
       />
 
       {/* ===== Kolom teks ===== */}
-      <div className="flex flex-col justify-between gap-8 [text-shadow:0_2px_8px_rgba(0,0,0,0.5)]">
+      <div className="flex flex-col justify-between gap-8 [text-shadow:0_2px_8px_rgba(0,0,0,0.5)] pointer-coarse:portrait:justify-start pointer-coarse:portrait:gap-8">
         <p className="flex animate-status-blink items-center gap-[0.5em] py-4 font-display text-2xl leading-none text-(--status-color,var(--color-accent)) uppercase before:size-[0.9em] before:rounded-full before:bg-current">
           {project.status}
         </p>
@@ -254,7 +252,13 @@ function ProjectCard({ project }: { project: Project }) {
             </span>
           </p>
 
-          <h3 className="mb-8 transform-[translateY(-10px)] py-4 font-display text-(length:--title-size,2.5rem) leading-none font-normal text-white uppercase [font-synthesis:none] [&>span]:block">
+          <h3
+            className={`mb-8 transform-[translateY(-10px)] py-4 font-display text-(length:--title-size,2.2rem) leading-none font-normal text-white uppercase [font-synthesis:none] [&>span]:block ${
+              ["safe-security", "algae-research", "sumo-unisma", "sumo-prsi"].includes(project.id)
+                ? "pointer-coarse:portrait:[&>span]:whitespace-nowrap"
+                : ""
+            }`}
+          >
             {project.title.map((line) => (
               <span key={line}>{line}</span>
             ))}

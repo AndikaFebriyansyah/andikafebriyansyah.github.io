@@ -8,7 +8,7 @@ import { lenis } from "../lib/lenis";
 /* ----- useActiveSection: menu navbar yang aktif (dipakai Nav) ----- */
 
 /** Mengembalikan id section yang sedang aktif berdasarkan posisi gulir. */
-export function useActiveSection(ids: readonly string[], fallback = "profile") {
+export function useActiveSection(ids: readonly string[], fallback = "hero") {
   const [active, setActive] = useState(fallback);
 
   useEffect(() => {

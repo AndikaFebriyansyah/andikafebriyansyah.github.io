@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { experience } from "../data/experience";
 import { useTimelineProgress } from "../hooks/useScroll";
 import { formatMonth } from "../lib/utils";
-import type { TimelineEntry, TimelineIcon } from "../types";
+import type { Experience, ExperienceIcon } from "../types";
 import {
   CalendarIcon,
   EducationIcon,
@@ -14,21 +14,14 @@ import {
 } from "./icons";
 import { GroupHeading, Section } from "./ui";
 
-/* ==========================================================
-   Section Experience: timeline pengalaman dan pendidikan
-   (isi ada di data/experience.ts)
-   ========================================================== */
-
-/* ----- TimelineItem: satu entri (ikon di tengah, kartu di kiri atau kanan) ----- */
-
-const icons: Record<TimelineIcon, () => React.JSX.Element> = {
+const icons: Record<ExperienceIcon, () => React.JSX.Element> = {
   team: () => <TeamIcon />,
   work: () => <WorkIcon />,
   education: () => <EducationIcon />,
 };
 
 // Warna per jenis: kerja kuning, organisasi merah, pendidikan hijau
-const colors: Record<TimelineIcon, string> = {
+const colors: Record<ExperienceIcon, string> = {
   work: "[--item-color:#facc15]",
   team: "[--item-color:#ef4444]",
   education: "[--item-color:#22c55e]",
@@ -45,7 +38,7 @@ const badgeTone: Record<string, string> = {
 };
 
 interface Props {
-  entry: TimelineEntry;
+  entry: Experience;
   index: number;
 }
 
@@ -80,20 +73,19 @@ function TimelineItem({ entry, index }: Props) {
         {/* Kartu: tanpa latar, garis tepi abu yang berubah warna saat kursor mengarah */}
         <article className="rounded-[14px] border border-white/20 bg-surface p-7 text-white transition-colors duration-300 hover:border-(--item-color)">
           {/* Baris paling atas: nama organisasi / tempat */}
-          <p className="mb-2 w-fit origin-left font-display text-[1.3rem] tracking-wider uppercase transition-transform duration-200 [font-synthesis:none] hover:scale-105">
+          <p className="mb-2 w-fit origin-left font-display text-[1.3rem] tracking-wider uppercase transition-transform duration-200 [font-synthesis:none] hover:scale-105 pointer-coarse:portrait:text-[0.9rem]">
             {entry.org}
           </p>
           <div
             aria-hidden="true"
             className="mb-4 h-0.5 rounded-full bg-linear-to-r from-(--item-color) to-transparent"
           />
-          
+
           {/* Logo di kiri, jabatan + lencana + tanggal di sebelahnya */}
           <div className="flex items-center gap-5">
             {entry.image && (
               <img
                 src={entry.image.src}
-                alt={entry.image.alt}
                 width={80}
                 height={80}
                 loading="lazy"
@@ -101,7 +93,7 @@ function TimelineItem({ entry, index }: Props) {
               />
             )}
             <div>
-              <h4 className="font-display text-[1.75rem] leading-[1.1] font-normal uppercase [font-synthesis:none]">
+              <h4 className="font-display text-[1.75rem] leading-[1.1] font-normal uppercase [font-synthesis:none] pointer-coarse:portrait:text-[1.35rem]">
                 {entry.role}
               </h4>
 

@@ -22,7 +22,7 @@ export default function Nav() {
       className="nav-progress fixed inset-x-0 top-0 z-10 grid h-(--h) grid-cols-[1fr_auto_1fr] items-center px-8"
     >
       <a
-        href="#profile"
+        href="#hero"
         aria-label="Kembali ke atas"
         onClick={scrollToTop}
         className="flex items-center gap-5 text-sm leading-none font-semibold text-white"

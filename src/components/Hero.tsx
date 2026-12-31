@@ -37,7 +37,7 @@ export default function Hero() {
     <section
       id="hero"
       style={{ backgroundImage: `url("${hero.background}")` }}
-      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)]"
+      className="sticky top-0 z-0 flex min-h-screen hero-blur items-end justify-center overflow-hidden bg-bg bg-cover bg-center bg-no-repeat [text-shadow:0_2px_6px_rgba(6,24,56,0.55)] pointer-coarse:portrait:mb-[calc(var(--h)+56.25vw-100vh)] pointer-coarse:portrait:items-start pointer-coarse:portrait:pt-(--h)"
     >
       {/* Panggung 16:9 yang muat penuh di tinggi layar */}
       <div className="@container relative aspect-video w-[min(100%,calc(100vh*16/9))]">
@@ -58,7 +58,6 @@ export default function Hero() {
 
         <p ref={focusRef} data-word={focusWords[0].key} className={`${panel.base} ${panel.focus}`}>
           <span className="sr-only">{focusWords.map((w) => w.text).join(", ")}</span>
-          {/* Isinya diketik oleh useWordLoop */}
           <span ref={wordRef} aria-hidden="true" />
           <span
             aria-hidden="true"
