@@ -10,11 +10,9 @@
   font-display: swap;
 }
 
-/* Token desain. Setiap baris otomatis menjadi class: bg-accent, font-display, animate-status-blink, dst. */
 @theme {
   --color-accent: #ff6a13;
   --color-bg: #0b1230;
-  --color-bg2: #0f4c75;
   --color-nav: rgba(15, 76, 117, 0.5);
   --color-surface: rgba(15, 76, 117, 0.15);
   --color-line: rgba(187, 225, 250, 0.2);
@@ -32,14 +30,13 @@
   --animate-modal-in: modal-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1) both;
   --animate-modal-out: modal-out 0.35s ease-in both;
 
-  /* Animasi pembuka Profile (durasi dan delay ada di :root di bawah) */
   --animate-intro-fade: intro-fade var(--intro-duration) ease var(--delay-name-photo) both;
   --animate-intro-cv: intro-fade var(--intro-duration) ease var(--delay-cv) both;
   --animate-intro-left: intro-from-left var(--intro-duration) var(--intro-ease) var(--delay-degree)
     both;
   --animate-intro-right: intro-from-right var(--intro-duration) var(--intro-ease)
     var(--delay-degree) both;
-  --animate-intro-wipe: intro-wipe var(--intro-duration) ease var(--delay-meta) both;
+  --animate-intro-wipe: intro-wipe var(--intro-duration) ease var(--delay-gpa) both;
 
   @keyframes status-blink {
     0%,
@@ -64,7 +61,6 @@
       transform: translateY(-12px);
     }
   }
-
   @keyframes sticker-float {
     0%,
     100% {
@@ -74,7 +70,6 @@
       transform: translateY(-8px) rotate(1.5deg);
     }
   }
-
   @keyframes modal-in {
     from {
       opacity: 0;
@@ -104,6 +99,7 @@
       transform: translateX(18cqw);
     }
   }
+
   @keyframes intro-wipe {
     from {
       clip-path: inset(-0.4em 100% -0.4em 0);
@@ -114,7 +110,6 @@
   }
 }
 
-/* Cadangan: --progress diisi hooks/useScrollProgress.ts bila browser belum mendukung. */
 @utility nav-progress {
   @supports (animation-timeline: scroll()) {
     &::after {
@@ -124,12 +119,11 @@
       height: 3px;
       background: var(--color-accent);
       transform-origin: left;
-      animation: nav-progress-grow 1ms linear both; /* 1ms: syarat Firefox */
-      animation-timeline: scroll(root); /* harus setelah shorthand animation */
+      animation: nav-progress-grow 1ms linear both;
+      animation-timeline: scroll(root);
     }
   }
 }
-
 @utility hero-blur {
   @supports (animation-timeline: scroll()) {
     animation: hero-blur 1ms linear both;
@@ -137,14 +131,12 @@
     animation-range: 0 50vh;
   }
 }
-
 @keyframes hero-blur {
   to {
     filter: blur(17px) brightness(0.2);
     transform: scale(1.05);
   }
 }
-
 @keyframes nav-progress-grow {
   from {
     transform: scaleX(0);
@@ -154,29 +146,29 @@
   }
 }
 
-/* Aturan dasar untuk elemen global. Wajar ada di proyek Tailwind mana pun. */
 @layer base {
   :root {
-    --h: 84px; /* tinggi navbar */
+    --h: 84px;
     --blink-duration: 3s;
     --blink-min: 0.5;
 
-    /* Jadwal animasi pembuka Profile */
     --intro-duration: 1.2s;
     --intro-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-    --delay-degree: 0s; /* 1. S1-Teknik dari kiri, Elektro dari kanan */
-    --delay-name-photo: 0.4s; /* 2. nama dan foto fade in */
-    --delay-meta: 0.8s; /* 3. kata fokus dan GPA menyapu */
-    --delay-cv: 1.2s; /* 4. View CV fade in */
+    --delay-degree: 0s;
+    --delay-name-photo: 0.4s;
+    --delay-gpa: 0.8s;
+    --delay-cv: 1.2s;
   }
   html {
     background: var(--color-bg);
     scroll-padding-top: var(--h);
     overflow-x: clip;
     scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
-    min-width: 1024px; /* fokus desktop */
+    min-width: 980px;
     font:
       400 17px/1.6 Inter,
       sans-serif;
@@ -186,5 +178,11 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  :root {
+    --color-bg: #161828;
   }
 }

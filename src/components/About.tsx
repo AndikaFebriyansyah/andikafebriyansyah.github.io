@@ -41,10 +41,9 @@ export default function About() {
             <div className="w-44 overflow-hidden rounded-lg">
               <img
                 className="block aspect-18/25 w-full object-cover transition-transform duration-300 hover:scale-110"
-                src={about.photo.src}
+                src={about.photo}
                 width={360}
                 height={500}
-                alt="Formal portrait of Andika Febriyansyah"
                 loading="lazy"
               />
             </div>
@@ -54,7 +53,7 @@ export default function About() {
             </p>
 
             <div className="flex items-center justify-center gap-3">
-              <blockquote className="max-w-90 text-lg leading-snug font-extrabold">
+              <blockquote className="max-w-90 text-lg leading-snug font-extrabold pointer-coarse:portrait:text-[0.9rem]">
                 “{about.motto.text}”
               </blockquote>
               <button

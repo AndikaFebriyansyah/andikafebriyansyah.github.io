@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { certifications } from "../data/certifications";
 import { site } from "../data/links";
-import { asset } from "../lib/utils";
 import type { Certification } from "../types";
 import { CloseIcon } from "./icons";
 import { GroupHeading, Modal, Reveal, Section } from "./ui";
@@ -9,11 +8,8 @@ import { GroupHeading, Modal, Reveal, Section } from "./ui";
 const isPortrait = (c: Certification) => c.height > c.width;
 const certificates = certifications.filter((c) => c.kind === "certificate");
 const badges = certifications.filter((c) => c.kind === "badge");
-const wide = certificates.filter((c) => !isPortrait(c)); // baris 1, kolom 1-3
-const tall = certificates.filter(isPortrait); // kolom 4, setinggi dua baris
-// Efek sorot yang sama untuk sertifikat dan lencana: zoom kecil + garis berwarna + label.
-// Penghargaan (award: true) berwarna emas, sertifikat dan lencana lainnya oranye.
-
+const wide = certificates.filter((c) => !isPortrait(c));
+const tall = certificates.filter(isPortrait);
 const frameBase =
   "group relative block cursor-pointer overflow-hidden ring-1 ring-white/15 transition duration-200 hover:scale-105 hover:ring-2 focus-visible:scale-105 focus-visible:ring-2";
 const frameClass = {
@@ -55,12 +51,12 @@ function CertificationImage({
 
   const image = (
     <img
-      src={asset(cert.image)}
+      src={cert.image}
       alt={cert.title}
       width={cert.width}
       height={cert.height}
       loading="lazy"
-      className={isBadge ? "h-36 w-auto" : "h-auto w-full"}
+      className={isBadge ? "h-36 w-auto xl:h-44" : "h-auto w-full"}
     />
   );
   const label = <HoverLabel text={cert.label ?? cert.title} className={tone.label} />;
@@ -96,7 +92,7 @@ function CertificateModal({ cert, onClose }: { cert: Certification | null; onClo
         cert && (
           <div className="relative">
             <img
-              src={asset(cert.image)}
+              src={cert.image}
               alt={cert.title}
               width={cert.width}
               height={cert.height}
@@ -127,16 +123,17 @@ export default function Certifications() {
       <GroupHeading>List my Awards and Certifications</GroupHeading>
 
       <div className="mt-10 grid grid-cols-4 items-stretch gap-6">
-        {/* Kolom 1-3: baris 1 = tiga sertifikat landscape, baris 2 = tiga lencana tepat di bawahnya
-            (lencana ke-n berada di kolom yang sama dengan sertifikat ke-n, sesuai urutan di data) */}
         <Reveal className="col-span-3 grid grid-cols-3 content-between gap-x-6 gap-y-10">
-          {wide.map((cert) => (
+          {wide.slice(0, 3).map((cert) => (
             <CertificationImage key={cert.title} cert={cert} onOpen={setSelected} />
           ))}
           {badges.map((cert) => (
-            <div key={cert.title} className="flex justify-center">
+            <div key={cert.title} className="flex items-center justify-center">
               <CertificationImage cert={cert} onOpen={setSelected} />
             </div>
+          ))}
+          {wide.slice(3).map((cert) => (
+            <CertificationImage key={cert.title} cert={cert} onOpen={setSelected} />
           ))}
         </Reveal>
 

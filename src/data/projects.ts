@@ -10,7 +10,7 @@ export const projects: Project[] = [
     org: "POLTEK",
     title: ["Automated Pick and Place Robot"],
     summary:
-      "Developed ESP32 firmware to control an automated item-picking robot, integrated with a website for real-time monitoring.",
+      "Developed ESP32 firmware to control automated item-picking robot, integrated with website for real-time monitoring.",
     banner: asset("images/projects/automation/automation-bg.webp"),
     gallery: {
       aspect: "1 / 1",
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   {
     id: "snn-upnvj",
     status: "UNDERGRADUATE THESIS",
-    statusColor: "#0b75ff",
+    statusColor: "#26ff0a",
     year: "2026",
     org: "UPNVJ",
     title: [
@@ -122,6 +122,7 @@ export const projects: Project[] = [
     statusColor: "#ffd310",
     year: "2025",
     org: "PUSHANSIBER",
+    orgSize: "3rem",
     title: ["IoT-Based Fingerprint Attendance System with Real-Time Monitoring"],
     summary:
       "Developed an IoT-based attendance system that features fingerprint verification and Google Workspace integration.",
@@ -175,7 +176,7 @@ export const projects: Project[] = [
     statusColor: "#26ff0a",
     year: "2025",
     org: "UPNVJ",
-    title: ["IoT-Based Safe Security System with Fingerprint Verification"],
+    title: ["IoT-Based Safe", "Security System with", "Fingerprint Verification"],
     summary:
       "Led a project team in developing an IoT-based smart safe security system using ESP32 and Telegram integration.",
     banner: asset("images/projects/safe/safe-bg.webp"),
@@ -217,7 +218,7 @@ export const projects: Project[] = [
       problem:
         "Conventional safes rely on physical keys or number combinations, which can be lost, forgotten, or broken into, and they do not alert the owner when someone tries to open them.",
       approach:
-        "I designed the circuit schematic, developed the ESP32 firmware, and integrated a Telegram bot for user enrollment and real-time notifications. The safe combines AS608 fingerprint verification, ultrasonic item detection, an infrared door sensor, and a servo lock.",
+        "In a team of three, I led the project, designed the circuit schematic, developed the ESP32 firmware, and integrated a Telegram bot for user enrollment and real-time notifications. The safe combines AS608 fingerprint verification, ultrasonic item detection, an infrared door sensor, and a servo lock.",
       outcome:
         "Built a working prototype that locks automatically, raises an alarm after three failed attempts, and reports access and item activity to Telegram. Functional testing showed response times within 1 second of the design targets.",
       githubUrl: "https://github.com/AndikaFebriyansyah/Smart-Safe",
@@ -324,7 +325,7 @@ export const projects: Project[] = [
       ],
       period: "September 2024 - November 2024",
       overview:
-        "A prototype differential lock safety system for motor graders, built by team RoboRex. An ESP32 monitors the steering angle, cancels the diff-lock during unsafe operation, records the data to a microSD card, and syncs it to web and Android apps.",
+        "A prototype differential lock safety system for motor graders. An ESP32 monitors the steering angle, cancels the diff-lock during unsafe operation, records the data to a microSD card, and syncs it to Android apps.",
       features: [
         "Automatic diff-lock cancellation when the steering angle leaves the safe range.",
         "Buzzer and LCD warnings for improper operation.",
@@ -384,7 +385,7 @@ export const projects: Project[] = [
         "Proportional driving and steering with the left analog stick.",
         "Three speed levels (PWM 90, 180, 255) on the shoulder buttons.",
         "Motors stop automatically when the controller disconnects.",
-        "Controller paired to the ESP32 by Bluetooth address.",
+        "Controller paired to the ESP32 by Bluetooth address",
       ],
       outcome: "Participant at the 2024 Indonesian Robotics Competition (UNISMA).",
       githubUrl: "https://github.com/AndikaFebriyansyah/Sumo-Robot-UNISMA",
